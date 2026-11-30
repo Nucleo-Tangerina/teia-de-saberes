@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
-import { Variante } from "../aprovacao/variante";
 import { CheckList, CtaBlock, IconGrid, PageHero, SectionHead, StepsThread } from "../ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Quem somos – Teia de Saberes" },
-  description:
-    "Conheça a Teia de Saberes, organização que fortalece redes públicas de ensino com cooperação, escuta ativa e conhecimento.",
-  alternates: { canonical: "/quem-somos" },
-};
+export const metadata: Metadata = pageMeta("/quem-somos", "Quem somos – Teia de Saberes", "Conheça a Teia de Saberes, organização que apoia secretarias municipais de educação e escolas públicas com cooperação, escuta ativa e conhecimento.", "/images/quem.jpg");
 
 const principles = [
   "Educação como direito humano e bem comum.",
@@ -28,10 +23,14 @@ const ways = [
   { icon: "layers", title: "Eficiência", text: "Tecnologia e conhecimento integrados." },
 ];
 
+const UNESCO_NCS = "https://unesdoc.unesco.org/ark:/48223/pf0000379381_por";
+
+// shortcut: sem anos; o cliente vai mandar as datas e qual SME (issue #43)
 const timeline = [
-  { accent: "#ED8C32", title: "2009", text: "Início do idealizador na educação pública." },
-  { accent: "#2679AD", title: "2019 a 2023", text: "Gestão da Escola Estadual Fazenda Paraíso." },
-  { accent: "#F02A89", title: "2021", text: "Publicação do relatório da UNESCO Reimaginar nossos futuros juntos." },
+  { accent: "#ED8C32", title: "Fundação da Teia de Saberes", text: "" },
+  { accent: "#2679AD", title: "Projeto de Paty do Alferes", text: "" },
+  { accent: "#F02A89", title: "Mentoria de apoio à Secretaria Municipal de Educação", text: "" },
+  { accent: "#90D518", title: "Parceria com a Gira Mundo", text: "" },
 ];
 
 export default function QuemSomos() {
@@ -62,17 +61,14 @@ export default function QuemSomos() {
             não faz floresta: por isso, teia.
           </p>
           <p className="body">
-            {/* Approval variation (issue #43): same two texts as home-2050 in app/page.tsx. */}
-            <Variante
-              id="quem-2050"
-              inline
-              opcoes={{
-                a: "Somos um hub de soluções educacionais, um ponto de encontro de saberes, pessoas e projetos, voltado a ajudar a UNESCO a construir um Novo Contrato Social da Educação até 2050, ao lado das redes públicas de ensino.",
-                b: "Somos um hub de soluções educacionais, um ponto de encontro de saberes, pessoas e projetos, que ajuda redes públicas de ensino a construir, até 2050, o Novo Contrato Social da Educação proposto pela UNESCO.",
-              }}
-            />{" "}
+            Somos um hub de soluções educacionais, um ponto de encontro de saberes, pessoas e projetos, que ajuda redes
+            públicas de ensino a construir, até 2050, o Novo Contrato Social da Educação proposto pela UNESCO.{" "}
             Nele, mentorias, formações, assessorias e projetos se conectam entre si e se ajustam a cada território. Trabalhamos com a Metodologia de Trabalho
-            de Projetos, a Problematização e as Comunidades de Aprendizagem, à luz do Novo Contrato Social para a Educação
+            de Projetos, a Problematização e as Comunidades de Aprendizagem, à luz do{" "}
+            <a href={UNESCO_NCS} target="_blank" rel="noopener" className="text-link">
+              Novo Contrato Social para a Educação
+              <span className="sr-only"> (abre em uma nova aba)</span>
+            </a>{" "}
             (UNESCO, 2021) e da Agenda 2030, em especial do ODS 4: educação inclusiva, equitativa e de qualidade, ao longo
             da vida e em todos os espaços.
           </p>
@@ -97,6 +93,12 @@ export default function QuemSomos() {
             para a educação, com dois princípios: garantir o direito à educação de qualidade ao longo da vida e fortalecer
             a educação como esforço público e bem comum. O relatório, publicado em 2021 após consultas a mais de um milhão
             de pessoas, se apresenta como um documento vivo: ele se completa com a ação de quem educa.
+          </p>
+          <p className="body">
+            <a href={UNESCO_NCS} target="_blank" rel="noopener" className="text-link">
+              Leia o relatório da UNESCO em português
+              <span className="sr-only"> (abre em uma nova aba)</span>
+            </a>
           </p>
         </aside>
       </div>
