@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "../content";
+import { JsonLd, org, pageMeta } from "../seo";
 import Link from "next/link";
-import { Variante } from "../aprovacao/variante";
 import { CheckList, CtaBlock, Facts, FiosLigados, PageHero, Ponte, SectionHead, initials, stagger } from "../ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Pós-graduação para o Novo Contrato Social – Teia de Saberes" },
-  description:
-    "Especialização lato sensu de 360 horas, híbrida, para gestores e educadores, com foco em políticas públicas e Comunidades de Aprendizagem.",
-  alternates: { canonical: "/pos-graduacao" },
-};
+export const metadata: Metadata = pageMeta("/pos-graduacao", "Pós-graduação em educação: Novo Contrato Social – Teia de Saberes", "Pós-graduação lato sensu em educação de 360 horas, híbrida e em 12 meses, para gestores e professores, com foco em políticas públicas e no Novo Contrato Social.", "/images/sol3.jpg");
 
 // The partner institution and its accreditation stay off the page until the client confirms them.
 const facts = [
@@ -70,6 +66,7 @@ const faculty = [
 export default function PosGraduacao() {
   return (
     <>
+      <JsonLd data={{ "@type": "Course", name: "Pós-graduação: Formação para o Novo Contrato Social na Educação", description: metadata.description, url: SITE_URL + "/pos-graduacao", provider: org, inLanguage: "pt-BR", educationalCredentialAwarded: "Especialização lato sensu", timeRequired: `PT${totalHours}H`, hasCourseInstance: { "@type": "CourseInstance", courseMode: "blended", courseWorkload: `PT${totalHours}H` } }} />
       <PageHero
         crumbs={[{ label: "Soluções", href: "/solucoes-educacionais" }, { label: "Pós-graduação" }]}
         eyebrow="PÓS-GRADUAÇÃO"
@@ -90,12 +87,9 @@ export default function PosGraduacao() {
         <Facts items={facts} />
       </div>
 
-      <section className="section container split audience-block align-top" aria-labelledby="curso-title">
-        <div className="stack" data-reveal>
-          <p className="eyebrow">O CURSO</p>
-          <h2 id="curso-title">Teoria e prática para os desafios da educação.</h2>
-        </div>
-        <div className="stack" data-reveal>
+      <section className="section container" aria-labelledby="curso-title">
+        <SectionHead id="curso-title" eyebrow="O CURSO" title="Teoria e prática para os desafios da educação." />
+        <div className="narrow stack" data-reveal>
           <p className="body">
             Especialização lato sensu de 360 horas, em 12 meses, com aulas híbridas, síncronas e assíncronas, pelo
             Microsoft Teams, em horários flexíveis. Tutoria personalizada e coordenação do Prof. Dr. Ricardo Marinho,
@@ -109,12 +103,9 @@ export default function PosGraduacao() {
       </section>
 
       <section className="band-soft" aria-labelledby="para-quem">
-        <div className="section container split audience-block align-top">
-          <div className="stack" data-reveal>
-            <p className="eyebrow">PARA QUEM É</p>
-            <h2 id="para-quem">Para profissionais da educação.</h2>
-          </div>
-          <div className="stack" data-reveal>
+        <div className="section container">
+          <SectionHead id="para-quem" eyebrow="PARA QUEM É" title="Para profissionais da educação." />
+          <div className="narrow stack" data-reveal>
             <p className="body">
               O curso destina-se aos profissionais da educação e demais interessados portadores de diploma de graduação
               interessados na temática da Educação. Serão formados profissionais especialistas com perfil
@@ -125,103 +116,86 @@ export default function PosGraduacao() {
         </div>
       </section>
 
-      <Variante
-        id="pos-porque"
-        opcoes={{
-          a: (
-            <section className="section container split audience-block align-top" aria-labelledby="porque">
-              <div className="stack" data-reveal>
-                <p className="eyebrow">POR QUE ESTA PÓS-GRADUAÇÃO</p>
-                <h2 id="porque">Educação é patrimônio da humanidade e bem comum e público.</h2>
-              </div>
-              <div className="stack" data-reveal>
-                <p className="body">
-                  A educação brasileira vive uma crise profunda, acelerada pela pandemia de COVID-19: o vínculo entre
-                  escola, estudantes e comunidade se enfraquece, e muitos educadores adoecem ou desistem da profissão.
-                  Acreditamos que é em cenários de crise que se constroem soluções inovadoras capazes de transformar a
-                  realidade.
-                </p>
-                <p className="body">
-                  Por isso, a pós-graduação forma novos líderes educacionais capazes de construir, em rede, um movimento
-                  de transformação educacional pautado em valores republicanos e democráticos, ajudando a colocar em
-                  prática os 17 Objetivos de Desenvolvimento Sustentável (ODS). Ao final, os educandos estarão
-                  preparados para transformar estruturas educacionais existentes e liderar processos de inovação nas
-                  redes públicas e privadas.
-                </p>
-              </div>
-            </section>
-          ),
-          b: null,
-        }}
-      />
-
-      <section className="section container split audience-block align-top" aria-labelledby="aprender">
-        <div className="stack" data-reveal>
-          <p className="eyebrow">O QUE VOCÊ VAI APRENDER</p>
-          <h2 id="aprender">O que você vai aprender.</h2>
-        </div>
-        <CheckList items={learn} />
-      </section>
-
-      <section id="modulos" className="band-soft" aria-labelledby="modulos-title">
-        <div className="section container">
-          <SectionHead
-            id="modulos-title"
-            eyebrow="MÓDULOS"
-            title="Cinco módulos, uma pergunta em cada."
-            text={`Carga horária total de ${totalHours} horas.`}
-          />
-          <ol className="modulos">
-            {modules.map((m, i) => (
-              <li
-                key={m.name}
-                data-reveal
-                style={{ ...stagger(i), "--accent": m.accent } as React.CSSProperties}
-              >
-                <span className="step-num" aria-hidden>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3>{m.name}</h3>
-                  <p>{m.question}</p>
-                </div>
-                <span className="modulo-horas">{m.hours} horas</span>
-              </li>
-            ))}
-          </ol>
-          <p className="modulos-total" data-reveal>
-            Total <strong>{totalHours} horas</strong>
+      <section className="section container" aria-labelledby="porque">
+        <SectionHead
+          id="porque"
+          eyebrow="POR QUE ESTA PÓS-GRADUAÇÃO"
+          title="Educação é patrimônio da humanidade e bem comum e público."
+        />
+        <div className="narrow stack" data-reveal>
+          <p className="body">
+            A educação brasileira vive uma crise profunda, acelerada pela pandemia de COVID-19: o vínculo entre
+            escola, estudantes e comunidade se enfraquece, e muitos educadores adoecem ou desistem da profissão.
+            Acreditamos que é em cenários de crise que se constroem soluções inovadoras capazes de transformar a
+            realidade.
+          </p>
+          <p className="body">
+            Por isso, a pós-graduação forma novos líderes educacionais capazes de construir, em rede, um movimento
+            de transformação educacional pautado em valores republicanos e democráticos, ajudando a colocar em
+            prática os 17 Objetivos de Desenvolvimento Sustentável (ODS). Ao final, os educandos estarão
+            preparados para transformar estruturas educacionais existentes e liderar processos de inovação nas
+            redes públicas e privadas.
           </p>
         </div>
       </section>
 
-      <section className="section container" aria-labelledby="titulacao">
-        <SectionHead id="titulacao" eyebrow="TITULAÇÃO" title="Critérios para a titulação." />
-        <Facts items={criteria} />
-        <Variante
-          id="pos-avaliacao"
-          opcoes={{
-            a: (
-              <div className="narrow-col stack" data-reveal>
-                <p className="body">
-                  O aproveitamento é avaliado em uma escala de 100 pontos, com pelo menos uma atividade durante o curso e
-                  uma atividade de conclusão de cada módulo, segundo os critérios da coordenação. As avaliações podem ser
-                  trabalhos dentro e fora da aula, escritos e orais, provas, exercícios e seminários, individuais ou em
-                  grupo. O prazo para concluir o curso é de um ano.
-                </p>
-              </div>
-            ),
-            b: null,
-          }}
-        />
+      <section className="band-soft" aria-labelledby="aprender">
+        <div className="section container">
+          <SectionHead id="aprender" title="O que você vai aprender." />
+          <div className="narrow" data-reveal>
+            <CheckList items={learn} />
+          </div>
+        </div>
       </section>
 
-      <section className="section container split audience-block align-top" aria-labelledby="trabalho-final">
-        <div className="stack" data-reveal>
-          <p className="eyebrow">TRABALHO FINAL</p>
-          <h2 id="trabalho-final">Uma solução para a sua comunidade.</h2>
+      <section id="modulos" className="section container" aria-labelledby="modulos-title">
+        <SectionHead
+          id="modulos-title"
+          eyebrow="MÓDULOS"
+          title="Cinco módulos, uma pergunta em cada."
+          text={`Carga horária total de ${totalHours} horas.`}
+        />
+        <ol className="modulos">
+          {modules.map((m, i) => (
+            <li
+              key={m.name}
+              data-reveal
+              style={{ ...stagger(i), "--accent": m.accent } as React.CSSProperties}
+            >
+              <span className="step-num" aria-hidden>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3>{m.name}</h3>
+                <p>{m.question}</p>
+              </div>
+              <span className="modulo-horas">{m.hours} horas</span>
+            </li>
+          ))}
+        </ol>
+        <p className="modulos-total" data-reveal>
+          Total <strong>{totalHours} horas</strong>
+        </p>
+      </section>
+
+      <section className="band-soft" aria-labelledby="titulacao">
+        <div className="section container">
+          <SectionHead id="titulacao" eyebrow="TITULAÇÃO" title="Critérios para a titulação." />
+          <Facts items={criteria} />
+          <div className="narrow stack tear-block" data-reveal>
+            <p className="body">
+              O aproveitamento é avaliado em uma escala de 100 pontos, com pelo menos uma atividade durante o curso e uma
+              atividade de conclusão de cada módulo, segundo os critérios da coordenação. As avaliações podem ser
+              trabalhos dentro e fora da aula, escritos e orais, provas, exercícios e seminários, individuais ou em grupo.
+              O prazo para concluir o curso é de um ano.
+            </p>
+          </div>
         </div>
-        <div className="stack" data-reveal>
+      </section>
+
+      <section className="section container" aria-labelledby="trabalho-final">
+        <SectionHead id="trabalho-final" eyebrow="TRABALHO FINAL" title="Uma solução para a sua comunidade." />
+        <div className="narrow stack" data-reveal>
           <p className="body">
             Desenvolvimento de uma solução para os problemas que afligem as comunidades escolares e de aprendizagem,
             individual ou em equipe, com professor orientador, 6 h/a de orientação individual e banca.
@@ -231,12 +205,18 @@ export default function PosGraduacao() {
       </section>
 
       <section className="band-soft" aria-labelledby="recebem">
-        <div className="section container split audience-block align-top">
-          <div className="stack" data-reveal>
-            <p className="eyebrow">ESTRUTURA</p>
-            <h2 id="recebem">O que você e sua equipe recebem.</h2>
-          </div>
-          <CheckList items={receive} />
+        <div className="section container">
+          <SectionHead id="recebem" eyebrow="ESTRUTURA" title="O que você e sua equipe recebem." />
+          <ol className="tear-beneficios">
+            {receive.map((t, i) => (
+              <li key={t} data-reveal style={stagger(Math.min(i, 5))}>
+                <span className="tear-num" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{t}</h3>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
