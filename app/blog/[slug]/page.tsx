@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, publishedArticles } from "../../content";
+import { pageMeta } from "../../seo";
 import { CtaBlock, stagger } from "../../ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -13,7 +14,9 @@ export const generateStaticParams = () => publishedArticles.map((a) => ({ slug: 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = publishedArticles.find((x) => x.slug === slug);
-  return a ? { title: a.title, description: a.excerpt, alternates: { canonical: `/blog/${a.slug}` } } : {};
+  if (!a) return {};
+  const m = pageMeta(`/blog/${a.slug}`, `${a.title} | Teia de Saberes`, a.excerpt, a.img);
+  return { ...m, openGraph: { ...m.openGraph, type: "article", publishedTime: a.date, authors: [a.author] } };
 }
 
 export default async function Post({ params }: Props) {

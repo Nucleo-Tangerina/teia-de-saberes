@@ -1,28 +1,25 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, serviceLd } from "../seo";
 import { ContactForm } from "../interactive";
-import { CheckList, Facts, FiosLigados, IconGrid, PageHero, Ponte, SectionHead } from "../ui";
+import { CheckList, Facts, FiosLigados, PageHero, Ponte, SectionHead } from "../ui";
 import { Video } from "./video";
 
-export const metadata: Metadata = {
-  title: { absolute: "Palestras e Rodas de Conversa – Teia de Saberes" },
-  description: "Diálogos presenciais ou online sobre os desafios reais da escola, à luz do Novo Contrato Social da Educação.",
-  alternates: { canonical: "/palestras-rodas-de-conversa" },
-};
+export const metadata: Metadata = pageMeta("/palestras-rodas-de-conversa", "Palestras para educadores e rodas de conversa – Teia de Saberes", "Palestras para educadores e rodas de conversa com gestores, estudantes e famílias, presenciais ou online, sobre os desafios reais da escola pública.", "/images/sol2.jpg");
 
 const encontros = [
   { label: "Formato", value: "Presencial ou 100% online." },
-  { label: "Duração", value: "Palestras de 1 a 2h30; rodas de conversa de 2 a 4 horas." },
+  { label: "Duração", value: "Palestras de 1 a 2h30; Rodas de conversa de 2 a 4 horas." },
   { label: "Público", value: "Educadores, gestores, estudantes, famílias e agentes públicos." },
   { label: "Metodologia", value: "Problematização, escuta ativa, construção coletiva e vínculo com o território." },
 ];
 
 const problemas = [
-  { icon: "graduation-cap", title: "Desmotivação de professores", text: "" },
-  { icon: "users", title: "Baixa participação das famílias", text: "" },
-  { icon: "school", title: "Desinteresse dos estudantes", text: "" },
-  { icon: "monitor-play", title: "Desafios com a tecnologia", text: "" },
-  { icon: "lightbulb", title: "Resistência à inovação", text: "" },
-  { icon: "handshake", title: "Falta de articulação entre escola e comunidade", text: "" },
+  "Desmotivação de professores",
+  "Baixa participação das famílias",
+  "Desinteresse dos estudantes",
+  "Desafios com a tecnologia",
+  "Resistência à inovação",
+  "Falta de articulação entre escola e comunidade",
 ];
 
 const temas = [
@@ -47,9 +44,10 @@ const compromissos = [
 export default function Palestras() {
   return (
     <>
+      <JsonLd data={serviceLd("/palestras-rodas-de-conversa", "Palestras e Rodas de Conversa", metadata.description, "Palestras para educadores")} />
       <PageHero
         crumbs={[{ label: "Soluções", href: "/solucoes-educacionais" }, { label: "Palestras e Rodas de Conversa" }]}
-        eyebrow="PALESTRAS E RODAS DE CONVERSA · PROEC"
+        eyebrow="PALESTRAS E RODAS DE CONVERSA"
         title="Conversas que começam pelos problemas reais da sua escola."
         lead="Diálogos para transformar a educação com justiça, escuta e compromisso social."
         img="/images/sol2.jpg"
@@ -80,17 +78,31 @@ export default function Palestras() {
       <section className="band-soft" aria-labelledby="problemas">
         <div className="section container">
           <SectionHead id="problemas" eyebrow="PONTO DE PARTIDA" title="Problemas que trabalhamos." />
-          <IconGrid items={problemas} cols={3} />
+          <ol className="tear-rows numbered narrow" data-reveal>
+            {problemas.map((t, i) => (
+              <li key={t}>
+                <span className="tear-num" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {t}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section id="temas" className="section container split audience-block align-top" aria-labelledby="temas-title">
-        <div className="stack" data-reveal>
-          <p className="eyebrow">TEMAS</p>
-          <h2 id="temas-title">Temas sugeridos.</h2>
-          <p className="body">(ou adaptados ao interesse do município)</p>
-        </div>
-        <CheckList items={temas} />
+      <section id="temas" className="section container" aria-labelledby="temas-title">
+        <SectionHead
+          id="temas-title"
+          eyebrow="TEMAS"
+          title="Temas sugeridos."
+          text="(ou adaptados ao interesse do município)"
+        />
+        <ul className="tear-rows narrow" data-reveal>
+          {temas.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       </section>
 
       <section className="band-soft" aria-labelledby="destaque">
@@ -106,12 +118,9 @@ export default function Palestras() {
         </div>
       </section>
 
-      <section className="section container split audience-block align-top" aria-labelledby="participar">
-        <div className="stack" data-reveal>
-          <p className="eyebrow">LOGÍSTICA</p>
-          <h2 id="participar">Como participar.</h2>
-        </div>
-        <div className="stack" data-reveal>
+      <section className="section container" aria-labelledby="participar">
+        <SectionHead id="participar" eyebrow="LOGÍSTICA" title="Como participar." />
+        <div className="narrow stack" data-reveal>
           <p className="body">
             A Teia de Saberes apoia a logística, o material de divulgação, o formulário de inscrição e a coleta de
             feedback, cujo resultado é compartilhado com a organização.
@@ -127,12 +136,13 @@ export default function Palestras() {
         </div>
       </section>
 
-      <section className="section-tail container split audience-block align-top" aria-labelledby="compromissos">
-        <div className="stack" data-reveal>
-          <p className="eyebrow">PRINCÍPIOS</p>
-          <h2 id="compromissos">Compromissos que orientam os encontros.</h2>
+      <section className="band-soft" aria-labelledby="compromissos">
+        <div className="section container">
+          <SectionHead id="compromissos" eyebrow="PRINCÍPIOS" title="Compromissos que orientam os encontros." />
+          <div className="narrow" data-reveal>
+            <CheckList items={compromissos} />
+          </div>
         </div>
-        <CheckList items={compromissos} />
       </section>
 
       <Ponte>

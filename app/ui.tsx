@@ -29,7 +29,8 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { fios, footerCols, INSTAGRAM, solutions, type Solution } from "./content";
+import { fios, footerCols, INSTAGRAM, SITE_URL, solutions, type Solution } from "./content";
+import { JsonLd } from "./seo";
 
 export const icons: Record<string, LucideIcon> = {
   "user-check": UserCheck,
@@ -66,6 +67,26 @@ export const initials = (name: string) =>
     .map((w) => w[0])
     .filter((_, i, a) => i === 0 || i === a.length - 1)
     .join("");
+
+/** Team member photo, or the initials when there is none. */
+export function Avatar({ p }: { p: { name: string; accent: string; photo?: string } }) {
+  const accent = { "--accent": p.accent } as React.CSSProperties;
+  return p.photo ? (
+    // .monogram gives the same circle, size and accent border as the initials
+    <Image
+      src={p.photo}
+      alt={p.name}
+      width={72}
+      height={72}
+      className="monogram"
+      style={{ ...accent, objectFit: "cover", objectPosition: "50% 20%" }}
+    />
+  ) : (
+    <span className="monogram" style={accent} aria-hidden>
+      {initials(p.name)}
+    </span>
+  );
+}
 
 export function HeroThreads() {
   const paths = [
@@ -135,6 +156,17 @@ export function PageHero({
 }) {
   return (
     <section className={`hero page-hero${img ? "" : " no-media"}`} aria-labelledby="page-title">
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [{ label: "Início", href: "/" }, ...crumbs].map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.label,
+            ...(c.href && { item: SITE_URL + (c.href === "/" ? "" : c.href) }),
+          })),
+        }}
+      />
       <HeroThreads />
       <div className="container hero-grid">
         <div className="hero-copy">
@@ -263,6 +295,12 @@ export function Facts({ items }: { items: readonly { label: string; value: strin
 export function Faq({ items }: { items: readonly { q: string; a: string }[] }) {
   return (
     <div className="faq" data-reveal>
+      <JsonLd
+        data={{
+          "@type": "FAQPage",
+          mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        }}
+      />
       {items.map((f) => (
         <details key={f.q}>
           <summary>{f.q}</summary>
@@ -288,7 +326,7 @@ export function StepsThread({ steps }: { steps: readonly { accent: string; title
             </span>
             <div>
               <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              {s.text && <p>{s.text}</p>}
             </div>
           </li>
         ))}
@@ -302,7 +340,7 @@ export function SolutionCard({ s, i }: { s: Solution; i: number }) {
   return (
     <article className="sol-card" data-reveal style={stagger(Math.min(i % 4, 4))}>
       <div className={`sol-media${s.fit === "contain" ? " is-contain" : ""}`}>
-        <Image src={s.img} alt="" fill sizes="(max-width: 720px) 264px, 272px" />
+        <Image src={s.img} alt={s.alt} fill sizes="(max-width: 720px) 264px, 272px" />
       </div>
       <div className="sol-body">
         <div className="sol-meta">
@@ -348,6 +386,7 @@ export function CtaBlock({
             {external ? (
               <a href={href} target="_blank" rel="noopener" className="btn btn-orange btn-wrap">
                 {label}
+                <span className="sr-only"> (abre em uma nova aba)</span>
               </a>
             ) : (
               <Link href={href} className="btn btn-orange btn-wrap">
@@ -385,7 +424,7 @@ export function FiosLigados({ slug }: { slug: string }) {
   return (
     <section aria-labelledby="fios-ligados">
       <div className="section container">
-        <SectionHead id="fios-ligados" eyebrow="FIOS QUE SE LIGAM A ESTA" title="Soluções que se conectam a esta." />
+        <SectionHead id="fios-ligados" eyebrow="FIOS QUE SE LIGAM" title="Soluções que se conectam." />
         <ul className="fios-ligados">
           {ligadas.map((s, i) => (
             <li key={s.slug} data-reveal style={stagger(Math.min(i, 5))}>

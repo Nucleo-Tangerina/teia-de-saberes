@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "./seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { audience, CAMINHOS_OFERTA, TEAR_URL, diffs, fios, municipios, solutions, team, type FioKey } from "./content";
 import { HeroCarousel, type Slide } from "./hero-carousel";
 import { MovimentoBlocks, hasMovimento } from "./movimento-blocks";
-import { CheckList, CtaBlock, IconGrid, SectionHead, icons, initials, stagger } from "./ui";
+import { Avatar, CheckList, CtaBlock, IconGrid, SectionHead, icons, stagger } from "./ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Teia de Saberes – Mentoria e formação para redes de ensino" },
-  description:
-    "Hub de soluções educacionais: assessoria, mentoria e formação para Secretarias de Educação, a partir do Novo Contrato Social da Educação (UNESCO).",
-};
+export const metadata: Metadata = pageMeta("/", "Teia de Saberes: mentoria e formação para Secretarias de Educação", "Mentoria para secretarias municipais de educação, dados para o Plano Municipal de Educação e formação para educadores, à luz do Novo Contrato Social da UNESCO.");
 
 // Rebuild daily so past talks drop out of "Em movimento".
 export const revalidate = 86400;
@@ -19,8 +16,34 @@ export const revalidate = 86400;
 // Same hues as the hero thread nodes.
 const fioColor: Record<FioKey, string> = { rede: "#ED8C32", escola: "#2679AD", pessoas: "#F02A89", trama: "#90D518" };
 
+// Approved wording (issue #30): the same idea without implying UNESCO endorsement.
+const abertura =
+  "Somos um hub de soluções educacionais, um ponto de encontro de saberes, pessoas e projetos, que ajuda redes públicas de ensino a construir, até 2050, o Novo Contrato Social da Educação proposto pela UNESCO.";
+
+// Slide for a solution from content.ts.
+const solutionSlide = (s: (typeof solutions)[number]): Slide => ({
+  eyebrow: fios.find((f) => f.key === s.fio)!.nome,
+  title: s.title,
+  text: s.phrase,
+  cta: { label: "Saiba mais", href: s.href },
+  img: s.img,
+  imgAlt: s.alt,
+  fit: s.fit,
+});
+
 const slides: Slide[] = [
-  // Opens on the featured course; the h1 stays on the Teia's own opening slide.
+  // Opens on the Teia itself (the page h1), then the school mentoring, the course and Tear.
+  {
+    heading: "h1",
+    eyebrow: "TEIA DE SABERES · HUB DE SOLUÇÕES EDUCACIONAIS",
+    title: "Tecendo uma nova educação, em movimento.",
+    text: abertura,
+    cta: { label: "Fale com nossa equipe", href: "/contato" },
+    primary: true,
+    img: "/images/hero.jpg",
+    imgAlt: "Gestores e educadores reunidos em volta de uma mesa de trabalho",
+  },
+  solutionSlide(solutions.find((s) => s.slug === "escolar")!),
   {
     eyebrow: "FORMAÇÃO EM DESTAQUE · CAMINHOS DA INCLUSÃO",
     title: "Saiba como agir na prática diante dos desafios reais da Educação Especial.",
@@ -31,7 +54,6 @@ const slides: Slide[] = [
     img: "/caminhos/ana-paula-blazer.jpg",
     imgAlt: "Ana Paula Jorge sorrindo, de blazer magenta, com os braços apoiados em uma mesa de madeira",
   },
-  // Tear right after the course, with the landing photo instead of the logo on a white box.
   {
     eyebrow: "PLANO MUNICIPAL DE EDUCAÇÃO · TEAR",
     title: "Tear: Plano Municipal de Educação",
@@ -42,26 +64,7 @@ const slides: Slide[] = [
     img: "/tear/gestora.png",
     imgAlt: "Gestora de educação segurando um tablet, ao lado de um mapa do Brasil e dos passos planejamento, dados, documentos e entrega",
   },
-  {
-    heading: "h1",
-    eyebrow: "TEIA DE SABERES · HUB DE SOLUÇÕES EDUCACIONAIS",
-    title: "Tecendo uma nova educação, em movimento.",
-    text: "Somos um ponto de encontro de saberes, pessoas e projetos que ajuda redes públicas de ensino a construir, na prática, o Novo Contrato Social para a Educação, proposto pela UNESCO em 2021.",
-    cta: { label: "Fale com nossa equipe", href: "/contato" },
-    primary: true,
-    img: "/images/hero.jpg",
-    imgAlt: "Gestores e educadores reunidos em volta de uma mesa de trabalho",
-  },
-  ...solutions
-    .filter((s) => s.slug !== "inclusao" && s.slug !== "tear")
-    .map((s) => ({
-      eyebrow: fios.find((f) => f.key === s.fio)!.nome,
-      title: s.title,
-      text: s.phrase,
-      cta: { label: "Saiba mais", href: s.href },
-      img: s.img,
-      fit: s.fit,
-    })),
+  ...solutions.filter((s) => !["inclusao", "tear", "escolar"].includes(s.slug)).map(solutionSlide),
 ];
 
 const compromissos = [
@@ -75,10 +78,51 @@ const compromissos = [
 export default function Home() {
   return (
     <>
-      {/* 1 Abertura: carrossel com a abertura, o Caminhos e as demais soluções */}
-      <HeroCarousel slides={slides} />
-      {/* separates the navy carousel from the navy manifesto */}
-      <div className="pattern-band" aria-hidden />
+      {/* 1 Abertura: carrossel de soluções em tema claro */}
+      <HeroCarousel slides={slides} tema="claro" />
+
+      {/* Diferenciais, logo abaixo do carrossel */}
+      <div className="container diffs-top">
+        <ul className="diffs" data-reveal>
+          {diffs.map((d) => {
+            const Icon = icons[d.icon];
+            return (
+              <li key={d.title}>
+                <span className="icon-dot">
+                  <Icon size={22} aria-hidden />
+                </span>
+                <div>
+                  <h2 className="diff-title">{d.title}</h2>
+                  <p>{d.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* Municípios parceiros */}
+      <section className="section container" aria-labelledby="munis-title">
+        <SectionHead
+          id="munis-title"
+          center
+          eyebrow="MUNICÍPIOS PARCEIROS"
+          title="Municípios que estão transformando a educação da sua cidade"
+        />
+        <div className="ticker" data-reveal>
+          {/* the list repeats so the strip loops without a seam; the copy is hidden from screen readers */}
+          <ul className="ticker-track">
+            {[...municipios, ...municipios].map((m, i) => (
+              <li key={`${m.name}-${i}`} aria-hidden={i >= municipios.length || undefined}>
+                <Image src={m.src} alt={`Brasão de ${m.name}`} width={140} height={84} />
+                <span className="muni-name">{m.name}</span>
+                <span className="muni-uf">{m.uf}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
 
       {/* 2 Manifesto */}
       <section className="band-navy" aria-labelledby="manifesto">
@@ -104,7 +148,7 @@ export default function Home() {
 
       {/* 3 Missão e visão */}
       <section className="section container stack" aria-label="Missão e visão">
-        <p className="lead" data-reveal>
+        <p className="lead mv-intro" data-reveal>
           Na Teia de Saberes, acreditamos que a educação é mais do que um direito: é um bem comum, e o conhecimento que ela
           cultiva é patrimônio comum da humanidade.
         </p>
@@ -125,23 +169,27 @@ export default function Home() {
               ao longo da vida.
             </p>
           </div>
+          <div className="mv-panel mv-panel-wide" data-reveal style={stagger(2)}>
+            <h2 className="eyebrow">O QUE FAZEMOS</h2>
+            <p className="body">
+              Ações formativas, assessorias e projetos que fortalecem a gestão pública educacional, a formação docente
+              continuada e a transformação curricular, sempre a partir dos desafios das redes de ensino e com o
+              protagonismo das comunidades escolares.
+            </p>
+          </div>
         </div>
-        <p className="body" data-reveal>
-          <strong>O que fazemos:</strong> ações formativas, assessorias e projetos que fortalecem a gestão pública
-          educacional, a formação docente continuada e a transformação curricular, sempre a partir dos desafios das redes
-          de ensino e com o protagonismo das comunidades escolares.
-        </p>
       </section>
 
       {/* 4 Os quatro fios */}
       <section className="band-soft" aria-labelledby="fios-title">
         <div className="section container">
           <SectionHead id="fios-title" eyebrow="OS QUATRO FIOS" title="Escolha o fio por onde começar." />
-          <ul className="fio-cards">
+          {/* data-reveal="thread": the list stays visible; a thread stitches the four nodes as it enters */}
+          <ul className="fio-cards" data-reveal="thread">
             {fios.map((f, i) => (
               <li key={f.key} data-reveal style={stagger(i)}>
                 <Link
-                  href={`/solucoes-educacionais?fio=${f.key}`}
+                  href={f.key === "trama" ? "/mentoria-gestao-publica#assessoria-tecnica" : `/solucoes-educacionais?fio=${f.key}`}
                   className="fio-card"
                   style={{ "--accent": fioColor[f.key] } as React.CSSProperties}
                 >
@@ -151,7 +199,7 @@ export default function Home() {
                   <p>{f.resumo}</p>
                   <p className="fio-ponte">{f.ponte}</p>
                   <span className="link-arrow">
-                    Ver soluções<span className="sr-only"> do fio {f.nome}</span>
+                    {f.key === "trama" ? "Ver a assessoria" : "Ver soluções"}<span className="sr-only"> do fio {f.nome}</span>
                     <ArrowRight size={18} aria-hidden />
                   </span>
                 </Link>
@@ -203,45 +251,6 @@ export default function Home() {
         <CheckList items={compromissos} />
       </section>
 
-      {/* 6 Diferenciais */}
-      <div className="container">
-        <ul className="diffs" data-reveal>
-          {diffs.map((d) => {
-            const Icon = icons[d.icon];
-            return (
-              <li key={d.title}>
-                <span className="icon-dot">
-                  <Icon size={22} aria-hidden />
-                </span>
-                <div>
-                  <h2 className="diff-title">{d.title}</h2>
-                  <p>{d.text}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* 7 Municípios parceiros */}
-      <section className="section container" aria-labelledby="munis-title">
-        <SectionHead
-          id="munis-title"
-          center
-          eyebrow="MUNICÍPIOS PARCEIROS"
-          title="Municípios que estão transformando a educação da sua cidade"
-        />
-        <ul className="muni-grid">
-          {municipios.map((m, i) => (
-            <li key={m.name} data-reveal style={stagger(i % 6)}>
-              <Image src={m.src} alt={`Brasão de ${m.name}`} width={140} height={84} />
-              <span className="muni-name">{m.name}</span>
-              <span className="muni-uf">{m.uf}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* 8 Para quem trabalhamos */}
       <section className="section-tail container" aria-labelledby="para-quem">
         <SectionHead id="para-quem" eyebrow="PARA QUEM TRABALHAMOS" title="Para quem trabalhamos." />
@@ -256,9 +265,7 @@ export default function Home() {
             <ul className="profiles">
               {team.map((p, i) => (
                 <li key={p.name} className="profile" data-reveal style={stagger(i)}>
-                  <span className="monogram" style={{ "--accent": p.accent } as React.CSSProperties} aria-hidden>
-                    {initials(p.name)}
-                  </span>
+                  <Avatar p={p} />
                   <div className="profile-body">
                     <span className="profile-role">{p.role}</span>
                     <h3>{p.name}</h3>
