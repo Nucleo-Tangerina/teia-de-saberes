@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import Image from "next/image";
 import { municipios } from "../content";
 import { CtaBlock, PageHero, SectionHead, stagger } from "../ui";
@@ -16,13 +17,9 @@ type Case = {
 // Only cases complete and authorized in writing go here (issue #17); empty means the section is hidden.
 const cases: Case[] = [];
 
-const lead = "Projetos e resultados com as redes de ensino que caminham com a Teia de Saberes.";
+const lead = "Projetos e resultados com as redes municipais de ensino que caminham com a Teia de Saberes.";
 
-export const metadata: Metadata = {
-  title: "Projetos e Resultados",
-  description: lead,
-  alternates: { canonical: "/projetos" },
-};
+export const metadata: Metadata = pageMeta("/projetos", "Projetos e resultados com redes de ensino – Teia de Saberes", "Projetos e resultados com as redes municipais de ensino de Minas Gerais e do Rio de Janeiro que caminham com a Teia de Saberes, com dados verificáveis.", "/images/proj0.jpg");
 
 export default function Projetos() {
   return (

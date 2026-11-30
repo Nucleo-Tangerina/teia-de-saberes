@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import { AtSign, Globe, MessageCircle } from "lucide-react";
 import { channels } from "../content";
 import { ContactForm } from "../interactive";
 import { HeroThreads, stagger } from "../ui";
 import { interests } from "./validate";
 
-export const metadata: Metadata = {
-  title: "Contato",
-  description:
-    "Fale com a equipe da Teia de Saberes: conte sobre a realidade da sua rede de ensino e conheça possibilidades de atuação.",
-  alternates: { canonical: "/contato" },
-};
+export const metadata: Metadata = pageMeta("/contato", "Contato – Teia de Saberes", "Fale com a Teia de Saberes sobre mentoria, formação de professores ou o Plano Municipal de Educação: conte a realidade da sua rede de ensino.");
 
 // Short ?interesse= values used by links across the site.
 const preset: Record<string, (typeof interests)[number]> = {
@@ -39,7 +35,7 @@ export default async function Contato({ searchParams }: { searchParams: Promise<
             Vamos tecer juntos?
           </h1>
           <p className="lead hero-in" style={stagger(2)}>
-            Sua rede já tem sementes de futuro. Vamos cultivá-las juntos? O próximo passo pode ser uma conversa. Fale com
+            Sua rede já tem sementes de futuro. Vamos cultivá-las juntos? O próximo passo pode ser uma conversa sobre mentoria, formação de professores ou o Plano Municipal de Educação. Fale com
             nossa equipe por WhatsApp, e-mail ou videoconferência.
           </p>
           <ul className="channels hero-in" style={stagger(3)} aria-label="Canais oficiais">

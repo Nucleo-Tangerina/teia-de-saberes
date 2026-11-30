@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate, publishedArticles } from "../content";
 import { CtaBlock, PageHero, stagger } from "../ui";
 
-export const metadata: Metadata = {
-  title: "Conversas que tecem",
-  description: "Artigos sobre gestão e educação pública.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata: Metadata = pageMeta("/blog", "Conversas que tecem: artigos sobre educação pública – Teia de Saberes", "Artigos da Teia de Saberes sobre gestão educacional, formação continuada de professores e educação pública para secretarias de educação e escolas.");
 
 export default function Blog() {
   const items = [...publishedArticles].sort((a, b) => b.date!.localeCompare(a.date!));
@@ -18,7 +15,7 @@ export default function Blog() {
         crumbs={[{ label: "Conversas que tecem" }]}
         eyebrow="BLOG"
         title="Conversas que tecem"
-        lead="Artigos sobre gestão e educação pública"
+        lead="Artigos sobre gestão educacional, formação continuada de professores e educação pública, para secretarias de educação e escolas."
       />
       <section className="section container" aria-label="Lista de artigos">
         {items.length ? (

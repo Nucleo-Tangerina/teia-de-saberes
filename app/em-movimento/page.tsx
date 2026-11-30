@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import Link from "next/link";
 import { INSTAGRAM } from "../content";
 import { MovimentoBlocks, hasMovimento } from "../movimento-blocks";
@@ -7,11 +8,7 @@ import { CtaBlock, PageHero } from "../ui";
 // rebuild daily so past palestras drop off without a deploy
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
-  title: "Em movimento",
-  description: "Próximas palestras e rodas, turmas abertas, novidades das redes parceiras e artigos da Teia de Saberes.",
-  alternates: { canonical: "/em-movimento" },
-};
+export const metadata: Metadata = pageMeta("/em-movimento", "Em movimento: agenda de palestras e turmas – Teia de Saberes", "Agenda de palestras e rodas de conversa para educadores, turmas abertas de formação, novidades das redes de ensino parceiras e artigos da Teia de Saberes.");
 
 export default function EmMovimento() {
   return (
@@ -20,7 +17,7 @@ export default function EmMovimento() {
         crumbs={[{ label: "Em movimento" }]}
         eyebrow="EM MOVIMENTO"
         title="Em movimento"
-        lead="Agenda, turmas e conversas"
+        lead="Agenda de palestras e rodas de conversa para educadores, turmas abertas de formação e novidades das redes de ensino parceiras."
       />
       <MovimentoBlocks />
       {!hasMovimento() && (
