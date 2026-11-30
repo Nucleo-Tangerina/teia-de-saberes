@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, serviceLd } from "../seo";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
-import { Variante } from "../aprovacao/variante";
 import { TEAR_URL, WHATSAPP } from "../content";
 import { CheckList, FiosLigados, PageHero, Ponte, SectionHead, StepsThread, stagger } from "../ui";
 
-export const metadata: Metadata = {
-  title: "Tear: Plano Municipal de Educação",
-  description:
-    "Encontre em um só lugar os dados que sua equipe levaria dias ou semanas para localizar, organizar e analisar. Da lei ao plano.",
-  alternates: { canonical: "/tear" },
-};
+export const metadata: Metadata = pageMeta("/tear", "Tear: Plano Municipal de Educação (PME) – Teia de Saberes", "Dados, indicadores e diagnósticos para o município construir o novo Plano Municipal de Educação, conforme a Lei nº 15.388/2026, reunidos em um só lugar.", "/tear/gestora.png");
 
 // Copy ported verbatim from the Tear commercial landing (front-pne, src/lib/venda.ts and
 // src/paginas/landing.tsx). Live parts of that page (countdown, municipality search and
@@ -159,6 +154,7 @@ function Prazo({ onNavy }: { onNavy?: boolean }) {
 export default function Tear() {
   return (
     <>
+      <JsonLd data={serviceLd("/tear", "Tear: Plano Municipal de Educação", metadata.description, "Apoio à construção do Plano Municipal de Educação")} />
       {/* 01. Hero */}
       <PageHero
         crumbs={[{ label: "Soluções", href: "/solucoes-educacionais" }, { label: "Tear" }]}
@@ -195,20 +191,12 @@ export default function Tear() {
         }
       />
 
-      <Variante
-        id="tear-frase"
-        opcoes={{
-          a: (
-            // top padding only: the next section already brings its own top padding
-            <section className="container narrow-col" style={{ paddingTop: "var(--section)" }} aria-label="Frase do Tear">
-              <p className="ponte-text" data-reveal>
-                O plano da cidade, tecido com quem a vive.
-              </p>
-            </section>
-          ),
-          b: null,
-        }}
-      />
+      {/* top padding only: the next section already brings its own top padding */}
+      <section className="container narrow-col" style={{ paddingTop: "var(--section)" }} aria-label="Frase do Tear">
+        <p className="ponte-text" data-reveal>
+          O plano da cidade, tecido com quem a vive.
+        </p>
+      </section>
 
       {/* 02. Abril é o prazo */}
       <section className="section container" aria-labelledby="prazo">
