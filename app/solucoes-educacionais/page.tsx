@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Suspense } from "react";
-import { Variante } from "../aprovacao/variante";
-import { CAMINHOS_OFERTA, CAMINHOS_URL, fios, solutions, TEAR_URL } from "../content";
+import { CAMINHOS_URL, fios, solutions, TEAR_URL } from "../content";
 import { CtaBlock, PageHero, SectionHead, StepsThread } from "../ui";
 import { SolutionsFilter, SolutionsFilterFallback } from "./filter";
 
-export const metadata: Metadata = {
-  title: { absolute: "Soluções educacionais – Teia de Saberes" },
-  description:
-    "Planos municipais, mentorias, formação, assessoria técnica e projetos para redes de ensino. Escolha o fio por onde começar.",
-  alternates: { canonical: "/solucoes-educacionais" },
-};
+export const metadata: Metadata = pageMeta("/solucoes-educacionais", "Soluções educacionais para redes municipais – Teia de Saberes", "Mentorias, Plano Municipal de Educação, pós-graduação, curso de inclusão escolar, Olimpíada ODS e palestras para secretarias de educação e escolas.", "/images/sol0.jpg");
 
 // Methodology copy from the content brief (issue #7).
 const steps = [
@@ -52,7 +47,35 @@ export default function Solucoes() {
         <p className="eyebrow" id="destaques-title">
           EM DESTAQUE
         </p>
-        <article className="destaque" aria-labelledby="destaque-caminhos" data-reveal>
+        <article className="destaque" aria-labelledby="destaque-escolar" data-reveal>
+          <div className="destaque-media is-photo">
+            <Image
+              src="/images/sol1.jpg"
+              alt="Professora em sala de aula com estudantes"
+              fill
+              sizes="(max-width: 960px) 100vw, 520px"
+            />
+          </div>
+          <div className="destaque-copy">
+            <p className="destaque-label">MENTORIA</p>
+            <h2 id="destaque-escolar">Mentoria para Transformação Escolar</h2>
+            <p className="destaque-phrase">{solutions.find((s) => s.slug === "escolar")!.phrase}</p>
+            <ul className="tags" aria-label="Sobre a mentoria">
+              <li>12 meses</li>
+              <li>180 horas</li>
+              <li>Presencial e a distância</li>
+            </ul>
+            <div className="actions">
+              <Link href="/mentoria-transformacao-escolar" className="btn btn-orange btn-wrap">
+                Conheça a mentoria
+              </Link>
+              <Link href="/contato?interesse=escolar" className="btn btn-outline btn-wrap">
+                Solicite uma proposta
+              </Link>
+            </div>
+          </div>
+        </article>
+        <article className="destaque is-reverse" aria-labelledby="destaque-caminhos" data-reveal>
           <div className="destaque-media is-photo">
             <Image
               src="/caminhos/ana-paula-blazer.jpg"
@@ -72,37 +95,17 @@ export default function Solucoes() {
               <li>Certificado</li>
             </ul>
             <div className="actions">
-              <Variante
-                id="hub-caminhos"
-                opcoes={{
-                  a: (
-                    <>
-                      <Link href="/caminhos-da-inclusao" className="btn btn-orange btn-wrap">
-                        Conheça a formação
-                      </Link>
-                      <a href={CAMINHOS_URL} target="_blank" rel="noopener" className="btn btn-outline btn-wrap">
-                        Site da formação
-                        <span className="sr-only"> Caminhos da Inclusão (abre em uma nova aba)</span>
-                      </a>
-                    </>
-                  ),
-                  b: (
-                    <>
-                      <a href={CAMINHOS_OFERTA} target="_blank" rel="noopener" className="btn btn-orange btn-wrap">
-                        Quero garantir minha vaga
-                        <span className="sr-only"> na formação Caminhos da Inclusão (abre em uma nova aba)</span>
-                      </a>
-                      <Link href="/caminhos-da-inclusao" className="btn btn-outline btn-wrap">
-                        Conheça a formação
-                      </Link>
-                    </>
-                  ),
-                }}
-              />
+              <Link href="/caminhos-da-inclusao" className="btn btn-orange btn-wrap">
+                Conheça a formação
+              </Link>
+              <a href={CAMINHOS_URL} target="_blank" rel="noopener" className="btn btn-outline btn-wrap">
+                Site da formação
+                <span className="sr-only"> Caminhos da Inclusão (abre em uma nova aba)</span>
+              </a>
             </div>
           </div>
         </article>
-        <article className="destaque is-reverse" aria-labelledby="destaque-tear" data-reveal>
+        <article className="destaque" aria-labelledby="destaque-tear" data-reveal>
           <div className="destaque-media is-logo">
             <Image src="/tear/tear-marca.png" alt="Logotipo do Tear" fill sizes="(max-width: 960px) 100vw, 520px" />
           </div>
