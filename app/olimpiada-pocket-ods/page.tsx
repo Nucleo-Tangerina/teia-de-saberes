@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, serviceLd } from "../seo";
 import Link from "next/link";
 import { CtaBlock, FiosLigados, PageHero, Ponte, SectionHead, StepsThread } from "../ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Olimpíada Pocket ODS – Teia de Saberes" },
-  description:
-    "Competição em três fases que leva os 17 ODS às escolas e faz estudantes transformarem a própria comunidade.",
-  alternates: { canonical: "/olimpiada-pocket-ods" },
-};
+export const metadata: Metadata = pageMeta("/olimpiada-pocket-ods", "Olimpíada Pocket ODS para escolas – Teia de Saberes", "Olimpíada ODS em três fases para redes de ensino públicas e privadas: estudantes do fundamental e médio estudam os 17 ODS e criam projetos para a comunidade.", "/images/sol5.jpg");
 
 const phases = [
   {
@@ -30,6 +26,7 @@ const phases = [
 export default function OlimpiadaPocketOds() {
   return (
     <>
+      <JsonLd data={serviceLd("/olimpiada-pocket-ods", "Olimpíada Pocket ODS", metadata.description, "Olimpíada educacional sobre os ODS")} />
       <PageHero
         crumbs={[{ label: "Soluções", href: "/solucoes-educacionais" }, { label: "Olimpíada Pocket ODS" }]}
         eyebrow="OLIMPÍADA POCKET ODS"
@@ -49,13 +46,12 @@ export default function OlimpiadaPocketOds() {
             id="fases"
             eyebrow="AS TRÊS FASES"
             title="Uma competição educacional em três fases, pensada para redes de ensino públicas e privadas."
-            center
           />
           <StepsThread steps={phases} />
         </div>
       </section>
 
-      <section className="section container split audience-block align-top" aria-label="Para quem é a Olimpíada">
+      <section className="section container split align-top" aria-label="Para quem é a Olimpíada">
         <div className="stack" data-reveal>
           <p className="eyebrow">REDES DE ENSINO</p>
           <h2>Para a rede</h2>
