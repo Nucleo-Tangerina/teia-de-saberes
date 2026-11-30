@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, serviceLd } from "../seo";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckList, CtaBlock, Facts, FiosLigados, IconGrid, PageHero, Ponte, SectionHead } from "../ui";
+import { CheckList, CtaBlock, Facts, FiosLigados, IconGrid, PageHero, Ponte, SectionHead, stagger } from "../ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Mentoria para Transformação Escolar – Teia de Saberes" },
-  description:
-    "180 horas em 12 meses para transformar a escola, com análise do território e revisão do Projeto Político-Pedagógico.",
-  alternates: { canonical: "/mentoria-transformacao-escolar" },
-};
+export const metadata: Metadata = pageMeta("/mentoria-transformacao-escolar", "Mentoria para Transformação Escolar e formação de professores", "Mentoria de 180 horas em 12 meses para professores e gestores escolares, com análise do território e revisão do Projeto Político-Pedagógico da escola.", "/images/sol1.jpg");
 
 const facts = [
   { label: "Duração", value: "12 meses" },
@@ -18,7 +14,7 @@ const facts = [
 ];
 
 const reasons = [
-  { icon: "landmark", title: "Direito humano", text: "A educação é direito humano e base de sociedades mais igualitárias." },
+  { icon: "landmark", title: "Direitos humanos", text: "A educação é direito humano e base de sociedades mais igualitárias." },
   { icon: "messages-square", title: "Inovar com escuta", text: "Inovar exige responsabilidade, diálogo e escuta do território." },
   { icon: "sprout", title: "Práticas que permanecem", text: "As práticas construídas hoje precisam permanecer depois de quem as iniciou." },
 ];
@@ -53,6 +49,7 @@ const referenceImages: { src: string; alt: string }[] = [];
 export default function MentoriaEscolar() {
   return (
     <>
+      <JsonLd data={serviceLd("/mentoria-transformacao-escolar", "Mentoria para Transformação Escolar", metadata.description, "Mentoria e formação para equipes escolares")} />
       <PageHero
         crumbs={[{ label: "Soluções", href: "/solucoes-educacionais" }, { label: "Mentoria para Transformação Escolar" }]}
         eyebrow="MENTORIA"
@@ -93,32 +90,46 @@ export default function MentoriaEscolar() {
         </div>
       </section>
 
-      <section id="como-funciona" className="section container split audience-block align-top" aria-labelledby="como-funciona-title">
-        <div className="stack" data-reveal>
-          <p className="eyebrow">COMO FUNCIONA</p>
-          <h2 id="como-funciona-title">Cinco frentes ao longo de um ciclo.</h2>
-          <p className="body">12 meses e 180 horas, presencial e a distância, com acompanhamento próximo.</p>
-        </div>
-        <CheckList items={frentes} />
+      <section id="como-funciona" className="section container" aria-labelledby="como-funciona-title">
+        <SectionHead
+          id="como-funciona-title"
+          eyebrow="COMO FUNCIONA"
+          title="Cinco frentes ao longo de um ciclo."
+          text="12 meses e 180 horas, presencial e a distância, com acompanhamento próximo."
+        />
+        <ol className="tear-rows numbered narrow" data-reveal>
+          {frentes.map((t, i) => (
+            <li key={t}>
+              <span className="tear-num" aria-hidden>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {t}
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* band-soft, not band-navy: CheckList text has no on-navy color */}
       <section className="band-soft" aria-labelledby="resultados">
-        <div className="section container split audience-block align-top">
-          <div className="stack" data-reveal>
-            <p className="eyebrow">RESULTADOS ESPERADOS</p>
-            <h2 id="resultados">O que a mentoria busca construir.</h2>
-          </div>
-          <CheckList items={results} />
+        <div className="section container">
+          <SectionHead id="resultados" eyebrow="RESULTADOS ESPERADOS" title="O que a mentoria busca construir." />
+          <ol className="tear-beneficios">
+            {results.map((t, i) => (
+              <li key={t} data-reveal style={stagger(Math.min(i, 5))}>
+                <span className="tear-num" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{t}</h3>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="section container split audience-block align-top" aria-labelledby="compromissos">
-        <div className="stack" data-reveal>
-          <p className="eyebrow">COMPROMISSOS</p>
-          <h2 id="compromissos">O que orienta cada escolha.</h2>
+      <section className="section container" aria-labelledby="compromissos">
+        <SectionHead id="compromissos" eyebrow="COMPROMISSOS" title="O que orienta cada escolha." />
+        <div className="narrow" data-reveal>
+          <CheckList items={commitments} />
         </div>
-        <CheckList items={commitments} />
       </section>
 
       <section className="band-soft" aria-labelledby="referencia">
