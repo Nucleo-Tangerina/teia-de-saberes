@@ -113,6 +113,7 @@ export type Solution = {
   tambem?: FioKey[]; // extra fios this solution answers
   ligaA: string[];
   img: string;
+  alt: string;
   accent: string;
   href: string;
   fit?: "contain";
@@ -129,6 +130,7 @@ export const solutions: Solution[] = [
     fio: "escola",
     ligaA: ["olimpiada", "palestras"],
     img: "/images/sol1.jpg",
+    alt: "Professora em sala de aula com estudantes",
     accent: "#2679AD",
     href: "/mentoria-transformacao-escolar",
   },
@@ -142,6 +144,7 @@ export const solutions: Solution[] = [
     tambem: ["trama"],
     ligaA: ["tear", "pos"],
     img: "/images/sol0.jpg",
+    alt: "Gestores reunidos em torno de uma mesa de trabalho",
     accent: "#ED8C32",
     href: "/mentoria-gestao-publica",
   },
@@ -154,6 +157,7 @@ export const solutions: Solution[] = [
     fio: "rede",
     ligaA: ["gestao"],
     img: "/tear/tear-marca.png",
+    alt: "Marca do Tear",
     accent: "#4A2582",
     href: "/tear",
     fit: "contain",
@@ -167,6 +171,7 @@ export const solutions: Solution[] = [
     fio: "escola",
     ligaA: ["escolar"],
     img: "/images/sol5.jpg",
+    alt: "Pessoa usando calculadora sobre gráficos impressos, ao lado de um teclado",
     accent: "#FFB000",
     href: "/olimpiada-pocket-ods",
   },
@@ -179,6 +184,7 @@ export const solutions: Solution[] = [
     fio: "pessoas",
     ligaA: ["gestao"],
     img: "/images/sol3.jpg",
+    alt: "Educadora estudando com notebook",
     accent: "#90D518",
     href: "/pos-graduacao",
   },
@@ -191,6 +197,7 @@ export const solutions: Solution[] = [
     fio: "pessoas",
     ligaA: ["escolar"],
     img: "/images/caminhos-inclusao.png",
+    alt: "Arte do curso Caminhos da Inclusão: formação para mediadores, 180 horas",
     accent: "#F02A89",
     href: "/caminhos-da-inclusao",
   },
@@ -204,6 +211,7 @@ export const solutions: Solution[] = [
     // Entry door: links to every other solution.
     ligaA: ["escolar", "gestao", "tear", "olimpiada", "pos", "inclusao"],
     img: "/images/sol2.jpg",
+    alt: "Profissionais da educação reunidos em uma roda de conversa",
     accent: "#01A6F8",
     href: "/palestras-rodas-de-conversa",
   },
