@@ -68,6 +68,26 @@ export const initials = (name: string) =>
     .filter((_, i, a) => i === 0 || i === a.length - 1)
     .join("");
 
+/** Team member photo, or the initials when there is none. */
+export function Avatar({ p }: { p: { name: string; accent: string; photo?: string } }) {
+  const accent = { "--accent": p.accent } as React.CSSProperties;
+  return p.photo ? (
+    // .monogram gives the same circle, size and accent border as the initials
+    <Image
+      src={p.photo}
+      alt={p.name}
+      width={72}
+      height={72}
+      className="monogram"
+      style={{ ...accent, objectFit: "cover", objectPosition: "50% 20%" }}
+    />
+  ) : (
+    <span className="monogram" style={accent} aria-hidden>
+      {initials(p.name)}
+    </span>
+  );
+}
+
 export function HeroThreads() {
   const paths = [
     "M-20 640 C 240 560, 420 700, 640 600 S 980 380, 1180 420 S 1400 300, 1470 220",

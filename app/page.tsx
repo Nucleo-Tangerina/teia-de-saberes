@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { audience, CAMINHOS_OFERTA, TEAR_URL, diffs, fios, municipios, solutions, team, type FioKey } from "./content";
 import { HeroCarousel, type Slide } from "./hero-carousel";
 import { MovimentoBlocks, hasMovimento } from "./movimento-blocks";
-import { CheckList, CtaBlock, IconGrid, SectionHead, icons, initials, stagger } from "./ui";
+import { Avatar, CheckList, CtaBlock, IconGrid, SectionHead, icons, stagger } from "./ui";
 
 export const metadata: Metadata = pageMeta("/", "Teia de Saberes: mentoria e formação para Secretarias de Educação", "Mentoria para secretarias municipais de educação, dados para o Plano Municipal de Educação e formação para educadores, à luz do Novo Contrato Social da UNESCO.");
 
@@ -265,9 +265,7 @@ export default function Home() {
             <ul className="profiles">
               {team.map((p, i) => (
                 <li key={p.name} className="profile" data-reveal style={stagger(i)}>
-                  <span className="monogram" style={{ "--accent": p.accent } as React.CSSProperties} aria-hidden>
-                    {initials(p.name)}
-                  </span>
+                  <Avatar p={p} />
                   <div className="profile-body">
                     <span className="profile-role">{p.role}</span>
                     <h3>{p.name}</h3>

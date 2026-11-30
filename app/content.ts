@@ -312,6 +312,7 @@ export const team: TeamMember[] = [
     role: "Formadora · Caminhos da Inclusão",
     bio: "Mestre e Doutoranda, professora da Rede Municipal e atuante na Coordenação Municipal de Educação Especial. Pesquisadora, palestrante e autora de obras na área, une a pesquisa acadêmica à vivência diária da inclusão nas escolas.",
     accent: "#90D518",
+    photo: "/caminhos/ana-paula-blazer.jpg",
   },
   {
     name: "José Márcio Figueira Júnior",

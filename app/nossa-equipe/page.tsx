@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "../seo";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { team, type TeamMember } from "../content";
-import { CtaBlock, PageHero, initials, stagger } from "../ui";
+import { Avatar, CtaBlock, PageHero, stagger } from "../ui";
 
 const lead =
   "A equipe da Teia de Saberes reúne formação acadêmica sólida, experiência prática com redes públicas de ensino e compromisso ético com a transformação social por meio da educação.";
@@ -11,27 +10,9 @@ const lead =
 export const metadata: Metadata = pageMeta("/nossa-equipe", "Equipe – Teia de Saberes", "Conheça a equipe da Teia de Saberes: formação acadêmica sólida, experiência com redes públicas de ensino e compromisso com a transformação social pela educação.", "/images/art0.jpg");
 
 function Profile({ p, i }: { p: TeamMember; i: number }) {
-  const accent = { "--accent": p.accent } as React.CSSProperties;
-  const monogram = (
-    <span className="monogram" style={accent} aria-hidden>
-      {initials(p.name)}
-    </span>
-  );
   return (
     <li className="profile" data-reveal style={stagger(i)}>
-      {p.photo ? (
-        // .monogram gives the same circle, size and accent border as the initials
-        <Image
-          src={p.photo}
-          alt={p.name}
-          width={72}
-          height={72}
-          className="monogram"
-          style={{ ...accent, objectFit: "cover", objectPosition: "50% 20%" }}
-        />
-      ) : (
-        monogram
-      )}
+      <Avatar p={p} />
       <div className="profile-body">
         <span className="profile-role">{p.role}</span>
         <h3>{p.name}</h3>
