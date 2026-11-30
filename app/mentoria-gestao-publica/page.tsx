@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { Variante } from "../aprovacao/variante";
+import { JsonLd, pageMeta, serviceLd } from "../seo";
 import { ContactForm } from "../interactive";
-import { CheckList, Facts, Faq, FiosLigados, IconGrid, PageHero, Ponte, SectionHead, StepsThread } from "../ui";
+import { Facts, Faq, FiosLigados, IconGrid, PageHero, Ponte, SectionHead, StepsThread } from "../ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Mentoria para Gestão Pública Educacional – Teia de Saberes" },
-  description:
-    "Programa de 12 meses para Secretarias de Educação: Plano Municipal de Educação, PPA, LDO e LOA, com acompanhamento quinzenal.",
-  alternates: { canonical: "/mentoria-gestao-publica" },
-};
+export const metadata: Metadata = pageMeta("/mentoria-gestao-publica", "Mentoria para Secretaria Municipal de Educação – Teia de Saberes", "Mentoria de 12 meses para secretarias municipais de educação: Plano Municipal de Educação, PPA, LDO e LOA, programas do FNDE e encontros quinzenais.", "/images/sol0.jpg");
 
 const facts = [
   { label: "Duração", value: "12 meses" },
@@ -95,39 +90,10 @@ const faq = [
 const assessoriaTexto =
   "Apoiamos a Secretaria nos programas do FNDE (PAR, PDDE, PNAE e Educacenso), no monitoramento dos conselhos (CACS e CAE), no planejamento orçamentário e na prestação de contas (SIOPE) e na regularização e acompanhamento das caixas escolares (UEX). Nossa equipe reúne quatro áreas de apoio:";
 
-const ponteAssessoria = (
-  <Variante
-    id="gestao-ponte"
-    opcoes={{
-      a: (
-        // second Ponte on the page (doc: assessoria has its own), so no Ponte component: its id would repeat
-        <div className="ponte ponte-inline" data-reveal>
-          <p className="eyebrow">PONTE COM O NOVO CONTRATO SOCIAL</p>
-          <p className="ponte-text">Sem financiamento público bem cuidado, o bem comum não se sustenta.</p>
-        </div>
-      ),
-      b: null,
-    }}
-  />
-);
-
-// gestao-assessoria b puts the assessoria inside this section, after the list
-const conteudosSecao = (extra?: React.ReactNode) => (
-  <section className="band-soft" aria-labelledby="conteudos">
-    <div className="section container split audience-block align-top">
-      <div className="stack" data-reveal>
-        <p className="eyebrow">CONTEÚDOS</p>
-        <h2 id="conteudos">O que a mentoria trabalha com a rede.</h2>
-      </div>
-      <CheckList items={conteudos} />
-    </div>
-    {extra}
-  </section>
-);
-
 export default function MentoriaGestao() {
   return (
     <>
+      <JsonLd data={serviceLd("/mentoria-gestao-publica", "Mentoria para Gestão Pública Educacional", metadata.description, "Mentoria para secretarias municipais de educação")} />
       <PageHero
         crumbs={[{ label: "Soluções", href: "/solucoes-educacionais" }, { label: "Mentoria para Gestão Pública" }]}
         eyebrow="MENTORIA"
@@ -158,12 +124,22 @@ export default function MentoriaGestao() {
       </section>
 
       <section className="band-soft" aria-labelledby="objetivo">
-        <div className="section container split audience-block align-top">
-          <div className="stack" data-reveal>
-            <p className="eyebrow">OBJETIVO</p>
-            <h2 id="objetivo">Desenvolver lideranças educacionais capazes de transformar a rede.</h2>
-          </div>
-          <CheckList items={objetivos} />
+        <div className="section container">
+          <SectionHead
+            id="objetivo"
+            eyebrow="OBJETIVO"
+            title="Desenvolver lideranças educacionais capazes de transformar a rede."
+          />
+          <ol className="tear-rows numbered narrow" data-reveal>
+            {objetivos.map((t, i) => (
+              <li key={t}>
+                <span className="tear-num" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {t}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -173,49 +149,44 @@ export default function MentoriaGestao() {
           eyebrow="COMO FUNCIONA"
           title="Um programa de 12 meses construído com a rede."
           text="Programa de 12 meses e 100 horas, entre encontros quinzenais de até 1h30, estudo, produção e acompanhamento."
-          center
         />
         <StepsThread steps={steps} />
-        <div className="narrow-col stack" data-reveal>
+        <div className="narrow stack tear-block" data-reveal>
           <p className="body">
             A rede escolhe quem participa (diretores e especialistas, professores ou equipe da SME). O foco são os
-            desafios reais da rede, conduzido por mestres e doutores em políticas públicas, história e ciências sociais.{" "}
-            <strong>O produto final é o plano estratégico e operacional da gestão educacional do município.</strong>
+            desafios reais da rede, conduzido por mestres e doutores em políticas públicas, história e ciências sociais.
           </p>
           <p className="body">Retorno ágil pelos canais diretos, em horário comercial.</p>
         </div>
+        <div className="tear-statement" data-reveal>
+          <p className="tear-statement-strong small">
+            O produto final é o plano estratégico e operacional da gestão educacional do município.
+          </p>
+        </div>
       </section>
 
-      <Variante
-        id="gestao-assessoria"
-        opcoes={{
-          a: (
-            <>
-              <section id="assessoria-tecnica" className="section container" aria-labelledby="assessoria-title">
-                <SectionHead
-                  id="assessoria-title"
-                  eyebrow="TAMBÉM FAZ PARTE DA MENTORIA"
-                  title="Assessoria técnica, prestação de contas e caixa escolar."
-                  text={assessoriaTexto}
-                />
-                <IconGrid items={areas} cols={2} />
-                {ponteAssessoria}
-              </section>
-              {conteudosSecao()}
-            </>
-          ),
-          b: conteudosSecao(
-            <div id="assessoria-tecnica" className="section-tail container">
-              <div className="section-head narrow" data-reveal>
-                <h3>Apoio técnico incluído: assessoria técnica, prestação de contas e caixa escolar.</h3>
-                <p className="body">{assessoriaTexto}</p>
-              </div>
-              <IconGrid items={areas} cols={2} />
-              {ponteAssessoria}
-            </div>,
-          ),
-        }}
-      />
+      <section className="band-soft" aria-labelledby="conteudos">
+        <div className="section container">
+          <SectionHead id="conteudos" eyebrow="CONTEÚDOS" title="O que a mentoria trabalha com a rede." />
+          <ul className="tear-rows narrow" data-reveal>
+            {conteudos.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <div id="assessoria-tecnica" className="section-tail container">
+          <div className="section-head narrow" data-reveal>
+            <h3>Apoio técnico incluído: assessoria técnica, prestação de contas e caixa escolar.</h3>
+            <p className="body">{assessoriaTexto}</p>
+          </div>
+          <IconGrid items={areas} cols={2} />
+          {/* second Ponte on the page (doc: assessoria has its own), so no Ponte component: its id would repeat */}
+          <div className="ponte ponte-inline" data-reveal>
+            <p className="eyebrow">PONTE COM O NOVO CONTRATO SOCIAL</p>
+            <p className="ponte-text">Sem financiamento público bem cuidado, o bem comum não se sustenta.</p>
+          </div>
+        </div>
+      </section>
 
       <section className="section container narrow-col" aria-labelledby="faq">
         <SectionHead id="faq" eyebrow="PERGUNTAS FREQUENTES" title="Dúvidas sobre a mentoria." />
