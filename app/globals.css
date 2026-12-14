@@ -83,7 +83,7 @@ h3 {
 
 h2 {
   font-size: clamp(28px, 3.2vw, 42px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -437,24 +437,37 @@ img {
 
 .icon-dot,
 .icon-square {
+  --tom: var(--blue);
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   display: grid;
   place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--tom) 6%, var(--white)), color-mix(in srgb, var(--tom) 20%, var(--white)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tom) 24%, transparent);
+  color: var(--tom);
+  transition: background 200ms ease, color 200ms ease;
 }
 
-.icon-dot {
-  border-radius: 50%;
-  background: #fdf1e4;
-  color: var(--orange-ink);
+.icon-dot svg,
+.icon-square svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.6;
 }
 
-.icon-square {
-  border-radius: 14px;
-  background: #e4eff7;
-  color: var(--blue);
-  transition: background-color 200ms ease, color 200ms ease;
+/* os quatro tons da teia, em sequência */
+li:nth-child(4n + 1) :is(.icon-dot, .icon-square) {
+  --tom: var(--orange-ink);
+}
+
+li:nth-child(4n + 3) :is(.icon-dot, .icon-square) {
+  --tom: #b81d6a;
+}
+
+li:nth-child(4n) :is(.icon-dot, .icon-square) {
+  --tom: #45760f;
 }
 
 /* Municípios */
@@ -624,7 +637,7 @@ img {
     background: var(--soft);
   }
   .audience li:hover .icon-square {
-    background: var(--blue);
+    background: var(--tom);
     color: var(--white);
   }
 }
@@ -3343,7 +3356,7 @@ html.motion [data-reveal="wipe"]:not(.in) img {
 }
 
 .tear-statement .tear-statement-strong {
-  font: 800 clamp(28px, 4vw, 48px) / 1.1 var(--font-display);
+  font: 700 clamp(28px, 4vw, 48px) / 1.15 var(--font-display);
   letter-spacing: -0.025em;
   color: var(--navy);
   text-wrap: balance;
@@ -3396,7 +3409,7 @@ html.motion [data-reveal="wipe"]:not(.in) img {
 
 .tear-fontes strong {
   display: block;
-  font: 800 13px var(--font-display);
+  font: 700 13px var(--font-display);
   letter-spacing: 0.1em;
   color: var(--navy);
 }
@@ -4248,5 +4261,32 @@ html.motion .checklist li:not(.in) .check {
 
   .aprov-barra.is-fechada {
     left: auto;
+  }
+}
+
+/* Texto corrido justificado (pedido do cliente). Cards estreitos e textos centralizados ficam de fora. */
+.body,
+.lead,
+.team-bio,
+.faq details p,
+.tear-rows li,
+.caminhos-row-text,
+.destaque-phrase {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.section-head.center :is(.body, .lead),
+.mv-panel .body {
+  text-align: center;
+}
+
+.mv-panel .body {
+  margin-inline: auto;
+}
+
+@media (max-width: 720px) {
+  .section-head.center :is(.body, .lead) {
+    text-align: justify;
   }
 }
