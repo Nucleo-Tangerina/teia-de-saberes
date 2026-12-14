@@ -3358,6 +3358,17 @@ html.motion [data-reveal="wipe"]:not(.in) img {
   color: var(--navy);
 }
 
+.programa {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 40px 48px;
+  align-items: start;
+}
+
+.programa strong {
+  color: var(--navy);
+}
+
 .tear-rows.timeline {
   max-width: 760px;
   margin-inline: auto;
