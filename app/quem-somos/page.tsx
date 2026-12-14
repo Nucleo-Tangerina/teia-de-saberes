@@ -138,11 +138,11 @@ export default function QuemSomos() {
 
       <section className="section container" aria-labelledby="trajetoria">
         <SectionHead id="trajetoria" eyebrow="TRAJETÓRIA" title="Nossa linha do tempo." center />
-        <ol className="tear-rows numbered timeline" data-reveal>
+        <ol className="linha-tempo">
           {timeline.map(([ano, texto]) => (
-            <li key={texto}>
-              <span className="tear-num">{ano}</span>
-              <span>{texto}</span>
+            <li key={texto} data-reveal>
+              <span className="linha-ano">{ano}</span>
+              <p>{texto}</p>
             </li>
           ))}
         </ol>
