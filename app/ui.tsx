@@ -29,7 +29,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { fios, footerCols, INSTAGRAM, SITE_URL, solutions, type Solution } from "./content";
+import { fios, footerCols, INSTAGRAM, municipios, SITE_URL, solutions, type Solution } from "./content";
 import { JsonLd } from "./seo";
 
 export const icons: Record<string, LucideIcon> = {
@@ -115,6 +115,24 @@ export function HeroThreads() {
         </g>
       ))}
     </svg>
+  );
+}
+
+/** Partner city crests in an endless auto-scrolling strip. */
+export function MunicipiosTicker() {
+  return (
+    <div className="ticker" data-reveal>
+      {/* the list repeats so the strip loops without a seam; the copy is hidden from screen readers */}
+      <ul className="ticker-track">
+        {[...municipios, ...municipios].map((m, i) => (
+          <li key={`${m.name}-${i}`} aria-hidden={i >= municipios.length || undefined}>
+            <Image src={m.src} alt={`Brasão de ${m.name}`} width={140} height={84} />
+            <span className="muni-name">{m.name}</span>
+            <span className="muni-uf">{m.uf}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

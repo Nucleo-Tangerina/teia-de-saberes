@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "../seo";
-import Image from "next/image";
-import { municipios } from "../content";
-import { CtaBlock, PageHero, SectionHead, stagger } from "../ui";
+import { CtaBlock, MunicipiosTicker, PageHero, SectionHead, stagger } from "../ui";
 
 type Case = {
   titulo: string;
@@ -40,15 +38,7 @@ export default function Projetos() {
           title="Municípios que estão transformando a educação da sua cidade."
           text="Os casos são publicados com dados verificáveis e com autorização das redes e instituições envolvidas."
         />
-        <ul className="muni-grid">
-          {municipios.map((m, i) => (
-            <li key={m.name} data-reveal style={stagger(i % 6)}>
-              <Image src={m.src} alt={`Brasão de ${m.name}`} width={140} height={84} />
-              <span className="muni-name">{m.name}</span>
-              <span className="muni-uf">{m.uf}</span>
-            </li>
-          ))}
-        </ul>
+        <MunicipiosTicker />
       </section>
 
       {cases.length > 0 && (

@@ -3,9 +3,9 @@ import { pageMeta } from "./seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { audience, CAMINHOS_OFERTA, TEAR_URL, diffs, fios, municipios, solutions, team, type FioKey } from "./content";
+import { audience, CAMINHOS_OFERTA, TEAR_URL, diffs, fios, solutions, type FioKey } from "./content";
 import { HeroCarousel, type Slide } from "./hero-carousel";
-import { Avatar, CheckList, CtaBlock, IconGrid, SectionHead, icons, stagger } from "./ui";
+import { CheckList, CtaBlock, IconGrid, MunicipiosTicker, SectionHead, icons, stagger } from "./ui";
 
 export const metadata: Metadata = pageMeta("/", "Teia de Saberes: mentoria e formação para Secretarias de Educação", "Mentoria para secretarias municipais de educação, dados para o Plano Municipal de Educação e formação para educadores, à luz do Novo Contrato Social da UNESCO.");
 
@@ -105,20 +105,8 @@ export default function Home() {
           eyebrow="MUNICÍPIOS PARCEIROS"
           title="Municípios que estão transformando a educação da sua cidade"
         />
-        <div className="ticker" data-reveal>
-          {/* the list repeats so the strip loops without a seam; the copy is hidden from screen readers */}
-          <ul className="ticker-track">
-            {[...municipios, ...municipios].map((m, i) => (
-              <li key={`${m.name}-${i}`} aria-hidden={i >= municipios.length || undefined}>
-                <Image src={m.src} alt={`Brasão de ${m.name}`} width={140} height={84} />
-                <span className="muni-name">{m.name}</span>
-                <span className="muni-uf">{m.uf}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <MunicipiosTicker />
       </section>
-
 
       {/* 2 Manifesto */}
       <section className="band-navy" aria-labelledby="manifesto">
@@ -251,31 +239,6 @@ export default function Home() {
       <section className="section-tail container" aria-labelledby="para-quem">
         <SectionHead id="para-quem" eyebrow="PARA QUEM TRABALHAMOS" title="Para quem trabalhamos." />
         <IconGrid items={audience} cols={4} />
-      </section>
-
-      {/* Equipe (pedido do cliente, entre o 8 e o 9) */}
-      <section className="band-soft" aria-labelledby="equipe">
-        <div className="section container">
-          <SectionHead id="equipe" eyebrow="EQUIPE" title="Quem tece com você" />
-          <div className="stack">
-            <ul className="profiles">
-              {team.map((p, i) => (
-                <li key={p.name} className="profile" data-reveal style={stagger(i)}>
-                  <Avatar p={p} />
-                  <div className="profile-body">
-                    <span className="profile-role">{p.role}</span>
-                    <h3>{p.name}</h3>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div>
-              <Link href="/nossa-equipe" className="btn btn-outline">
-                Conheça a equipe
-              </Link>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* 10 Chamada final */}

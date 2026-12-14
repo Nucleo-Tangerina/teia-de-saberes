@@ -372,6 +372,11 @@ img {
   border-radius: 28px;
 }
 
+/* portrait in a landscape card: keep the face in frame */
+.sol-media img[src*="ana-paula"] {
+  object-position: 50% 15%;
+}
+
 .hero-photo img,
 .about-photo img,
 .sol-media img {
@@ -1457,34 +1462,6 @@ img {
   display: block;
   margin-top: 4px;
 }
-
-/* Municipality grid */
-
-.muni-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 16px;
-}
-
-.muni-grid li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 24px 12px 20px;
-  background: var(--soft);
-  border-radius: 20px;
-}
-
-.muni-grid img {
-  height: 76px;
-  width: 100%;
-  object-fit: contain;
-  margin-bottom: 8px;
-  mix-blend-mode: multiply;
-}
-
-/* Blog */
 
 .chips {
   display: flex;
@@ -2598,6 +2575,7 @@ html.motion [data-reveal="wipe"]:not(.in) img {
 }
 
 .mv-panel {
+  text-align: center;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2746,12 +2724,12 @@ html.motion [data-reveal="wipe"]:not(.in) img {
 
 .destaque {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
   padding: clamp(28px, 4.5vw, 64px);
   border-radius: 32px;
-  background: #fdeaf3;
+  background: var(--soft);
 }
 
 .destaque-photo {
@@ -3626,104 +3604,6 @@ html.motion [data-reveal="wipe"]:not(.in) img {
   }
   .tear-after-steps {
     margin-top: 40px;
-  }
-}
-
-/* Solutions hub: "Em destaque" panels (Caminhos da Inclusão, then Tear) above the catalogue */
-
-.destaques {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  padding-bottom: 0;
-}
-
-.destaque {
-  display: grid;
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-  padding: clamp(24px, 4vw, 56px);
-  border-radius: 32px;
-  background: var(--soft);
-}
-
-.destaque.is-reverse {
-  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-}
-
-.destaque.is-reverse .destaque-media {
-  order: 2;
-}
-
-.destaque-media {
-  position: relative;
-  aspect-ratio: 5 / 4;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-}
-
-.destaque-media.is-photo img {
-  object-fit: cover;
-  object-position: 50% 25%;
-}
-
-.destaque-media.is-logo {
-  background: var(--white);
-}
-
-.destaque-media.is-logo img {
-  object-fit: contain;
-  padding: clamp(28px, 5vw, 56px);
-}
-
-.destaque-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.destaque-label {
-  font: 700 12px/1.5 var(--font-display);
-  letter-spacing: 0.14em;
-  color: var(--orange-ink);
-}
-
-.destaque-phrase {
-  max-width: 540px;
-  font-size: 19px;
-  line-height: 1.65;
-  color: var(--body);
-}
-
-.destaque .actions {
-  margin-top: 8px;
-}
-
-@media (max-width: 960px) {
-  .destaque,
-  .destaque.is-reverse {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .destaque.is-reverse .destaque-media {
-    order: 0;
-  }
-}
-
-@media (max-width: 720px) {
-  .destaque {
-    border-radius: 24px;
-  }
-  .destaque-media {
-    border-radius: 20px;
-  }
-  .destaque-phrase {
-    font-size: 17px;
-  }
-  .destaque .actions {
-    align-self: stretch;
   }
 }
 
