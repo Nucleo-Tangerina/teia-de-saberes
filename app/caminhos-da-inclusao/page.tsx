@@ -214,6 +214,10 @@ export default function CaminhosDaInclusao() {
         <a href="#conteudo-formacao" className="btn btn-outline btn-wrap">
           Ver conteúdo
         </a>
+        <a href={CAMINHOS_URL} target="_blank" rel="noopener" className="btn btn-outline btn-wrap">
+          Conheça o site do Caminhos
+          {novaAba}
+        </a>
       </PageHero>
 
       <div className="container facts-wrap caminhos-facts">
@@ -471,6 +475,12 @@ export default function CaminhosDaInclusao() {
             </li>
           ))}
         </ol>
+        <div className="tear-after-steps" data-reveal>
+          <a href={CAMINHOS_URL} target="_blank" rel="noopener" className="btn btn-outline btn-wrap">
+              Conheça o site do Caminhos
+              {novaAba}
+            </a>
+        </div>
       </section>
 
       {/* 13. Oferta e garantia */}
@@ -491,6 +501,10 @@ export default function CaminhosDaInclusao() {
               <div>
                 <a href={CAMINHOS_OFERTA} target="_blank" rel="noopener" className="btn btn-orange btn-wrap">
                   Quero garantir minha vaga
+                  {novaAba}
+                </a>{" "}
+                <a href={CAMINHOS_URL} target="_blank" rel="noopener" className="btn btn-outline btn-wrap">
+                  Conheça o site do Caminhos
                   {novaAba}
                 </a>
               </div>

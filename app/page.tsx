@@ -3,7 +3,7 @@ import { pageMeta } from "./seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { audience, CAMINHOS_OFERTA, TEAR_URL, diffs, fios, solutions, type FioKey } from "./content";
+import { audience, CAMINHOS_OFERTA, CAMINHOS_URL, TEAR_URL, diffs, fios, solutions, type FioKey } from "./content";
 import { HeroCarousel, type Slide } from "./hero-carousel";
 import { CheckList, CtaBlock, IconGrid, MunicipiosTicker, SectionHead, icons, stagger } from "./ui";
 
@@ -221,6 +221,9 @@ export default function Home() {
               <Link href="/caminhos-da-inclusao" className="btn btn-outline">
                 Conheça a formação
               </Link>
+              <a href={CAMINHOS_URL} target="_blank" rel="noopener" className="btn btn-outline">
+                Site do Caminhos<span className="sr-only"> (abre em uma nova aba)</span>
+              </a>
             </div>
           </div>
         </div>

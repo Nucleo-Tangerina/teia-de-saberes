@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { JsonLd, pageMeta, serviceLd } from "../seo";
 import { ContactForm } from "../interactive";
 import { CheckList, Facts, FiosLigados, PageHero, Ponte, SectionHead } from "../ui";
-import { Video } from "./video";
 
 export const metadata: Metadata = pageMeta("/palestras-rodas-de-conversa", "Palestras para educadores e rodas de conversa – Teia de Saberes", "Palestras para educadores e rodas de conversa com gestores, estudantes e famílias, presenciais ou online, sobre os desafios reais da escola pública.", "/images/sol2.jpg");
 
@@ -103,19 +102,6 @@ export default function Palestras() {
             <li key={t}>{t}</li>
           ))}
         </ul>
-      </section>
-
-      <section className="band-soft" aria-labelledby="destaque">
-        <div className="section container split feature">
-          <Video />
-          <div className="stack" data-reveal>
-            <p className="eyebrow">PALESTRA EM DESTAQUE</p>
-            <h2 id="destaque">
-              “Liderando pelo Novo Contrato Social da Educação: como educar em um mundo frágil e incerto?”
-            </h2>
-            <p className="body">Vídeo de uma palestra do idealizador.</p>
-          </div>
-        </div>
       </section>
 
       <section className="section container" aria-labelledby="participar">
