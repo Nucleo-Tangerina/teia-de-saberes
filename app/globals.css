@@ -3358,6 +3358,11 @@ html.motion [data-reveal="wipe"]:not(.in) img {
   color: var(--navy);
 }
 
+.tear-rows.timeline {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
 .tear-num {
   font: 700 13px var(--font-display);
   font-variant-numeric: tabular-nums;

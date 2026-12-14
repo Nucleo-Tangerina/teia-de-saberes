@@ -3,7 +3,7 @@ import { pageMeta } from "../seo";
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
-import { CheckList, CtaBlock, IconGrid, PageHero, SectionHead, StepsThread } from "../ui";
+import { CheckList, CtaBlock, IconGrid, PageHero, SectionHead } from "../ui";
 
 export const metadata: Metadata = pageMeta("/quem-somos", "Quem somos – Teia de Saberes", "Conheça a Teia de Saberes, organização que apoia secretarias municipais de educação e escolas públicas com cooperação, escuta ativa e conhecimento.", "/images/quem.jpg");
 
@@ -25,12 +25,18 @@ const ways = [
 
 const UNESCO_NCS = "https://unesdoc.unesco.org/ark:/48223/pf0000379381_por";
 
-// shortcut: sem anos; o cliente vai mandar as datas e qual SME (issue #43)
+// Texto do cliente (14/12/2026), com acentos e "GeoCompliance" corrigidos a pedido do Kaio.
 const timeline = [
-  { accent: "#ED8C32", title: "Fundação da Teia de Saberes", text: "" },
-  { accent: "#2679AD", title: "Projeto de Paty do Alferes", text: "" },
-  { accent: "#F02A89", title: "Mentoria de apoio à Secretaria Municipal de Educação", text: "" },
-  { accent: "#90D518", title: "Parceria com a Gira Mundo", text: "" },
+  ["2019", "Formação, capitaneado por Pacelli, do Coletivo Teia de Saberes, com um grupo de professores da Escola Estadual Fazenda Paraíso."],
+  ["2020", "Encontro do Coletivo com a experiência das escolas privadas na figura Cezar Trindade."],
+  ["2021", "Criação da Teia de Saberes conjugando a experiência da gestão pública com a gestão privada."],
+  ["2022", "A Teia de Saberes se torna referência no estudo e propagação do Novo Contrato Social proposto pela UNESCO."],
+  ["2023", "Implantação de uma escola de educação infantil transformada no município de Paty do Alferes no Estado do Rio de Janeiro."],
+  ["2024", "Início das parcerias com empresas que tenham afinidade com a missão da Teia de Saberes – Promoção da Sharebaby e da AYA Educ. Antirracista."],
+  ["2025", "Início da construção de soluções conjuntas entre a Teia de Saberes e parceiros da área de Educação Inclusiva e Computacional – Surge o TEAR e a TEIA Educação Inclusiva."],
+  ["2026", "Teia de Saberes busca parceiros para construir Soluções para as demandas da Transformação Escolar – Surge o Colaboraí."],
+  ["2026", "Entendendo a necessidade de ferramentas para que as SMEs cumpram as exigências do novo ECA, a Teia de Saberes se associa a GeoCompliance."],
+  ["2027", "A TEIA DE SABERES entende que se tornou uma Central de Soluções e que, portanto, estará sempre aberta a inovações que atendam à Educação."],
 ];
 
 export default function QuemSomos() {
@@ -132,7 +138,14 @@ export default function QuemSomos() {
 
       <section className="section container" aria-labelledby="trajetoria">
         <SectionHead id="trajetoria" eyebrow="TRAJETÓRIA" title="Nossa linha do tempo." center />
-        <StepsThread steps={timeline} />
+        <ol className="tear-rows numbered timeline" data-reveal>
+          {timeline.map(([ano, texto]) => (
+            <li key={texto}>
+              <span className="tear-num">{ano}</span>
+              <span>{texto}</span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="band-soft" aria-label="Citação">
