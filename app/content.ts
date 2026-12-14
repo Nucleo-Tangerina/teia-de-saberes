@@ -23,7 +23,6 @@ export const nav = [
   { label: "Início", href: "/" },
   { label: "Quem somos", href: "/quem-somos" },
   { label: "Soluções", href: "/solucoes-educacionais" },
-  { label: "Em movimento", href: "/em-movimento" },
   { label: "Equipe", href: "/nossa-equipe" },
   { label: "Projetos e resultados", href: "/projetos" },
   { label: "Contato", href: "/contato" },
@@ -217,59 +216,6 @@ export const solutions: Solution[] = [
   },
 ];
 
-export type Article = {
-  slug: string;
-  cat: string;
-  title: string;
-  excerpt: string;
-  img: string;
-  author?: string;
-  date?: string; // ISO yyyy-mm-dd
-  body?: string[]; // paragraphs
-  refs?: string[]; // full references (e.g. the UNESCO report), shown at the end
-};
-
-// Titles from the reformulation doc. No text yet: an article is published only
-// once it has body, author and date (see publishedArticles).
-export const articles: Article[] = [
-  {
-    slug: "planejar-juntos-novo-contrato-social-redes-municipais",
-    cat: "GESTÃO EDUCACIONAL",
-    title: "Planejar juntos: o que o Novo Contrato Social ensina às redes municipais.",
-    excerpt: "Planejar juntos: o que o Novo Contrato Social ensina às redes municipais.",
-    img: "/images/art0.jpg",
-  },
-  {
-    slug: "professores-como-produtores-de-conhecimento-formacao-continuada-unesco",
-    cat: "FORMAÇÃO CONTINUADA",
-    title: "Professores como produtores de conhecimento: formação continuada à luz da UNESCO.",
-    excerpt: "Professores como produtores de conhecimento: formação continuada à luz da UNESCO.",
-    img: "/images/art1.jpg",
-  },
-  {
-    slug: "educar-em-um-mundo-fragil-e-incerto-desafios-da-escola-publica",
-    cat: "EDUCAÇÃO PÚBLICA",
-    title: "Educar em um mundo frágil e incerto: desafios da escola pública.",
-    excerpt: "Educar em um mundo frágil e incerto: desafios da escola pública.",
-    img: "/images/art2.jpg",
-  },
-];
-
-export const publishedArticles = articles.filter((a) => a.body?.length && a.author && a.date);
-
-// New topics awaiting text (not rendered).
-export const pautas: string[] = [
-  "Cinco perguntas de diagnóstico para a sua escola.",
-  "Por que a escola continua insubstituível.",
-  "Inteligência artificial na escola: apoiar sem substituir.",
-  "Da CF/88 ao Novo Contrato Social: os arts. 205 e 206 em perspectiva.",
-  "Relato da Roda Pedagógica do Instituto Isabel Castro (com autorização).",
-];
-
-/** "2026-03-14" -> "14 de março de 2026" (UTC, so the ISO day never shifts). */
-export const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
 export type TeamMember = {
   name: string;
   degree?: string;
@@ -328,8 +274,6 @@ export const footerCols = [
       { label: "Quem somos", href: "/quem-somos" },
       { label: "Equipe", href: "/nossa-equipe" },
       { label: "Projetos e resultados", href: "/projetos" },
-      { label: "Em movimento", href: "/em-movimento" },
-      { label: "Conteúdos", href: "/blog" },
       { label: "Contato", href: "/contato" },
     ],
   },

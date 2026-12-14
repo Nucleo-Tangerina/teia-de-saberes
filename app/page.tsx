@@ -5,13 +5,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { audience, CAMINHOS_OFERTA, TEAR_URL, diffs, fios, municipios, solutions, team, type FioKey } from "./content";
 import { HeroCarousel, type Slide } from "./hero-carousel";
-import { MovimentoBlocks, hasMovimento } from "./movimento-blocks";
 import { Avatar, CheckList, CtaBlock, IconGrid, SectionHead, icons, stagger } from "./ui";
 
 export const metadata: Metadata = pageMeta("/", "Teia de Saberes: mentoria e formação para Secretarias de Educação", "Mentoria para secretarias municipais de educação, dados para o Plano Municipal de Educação e formação para educadores, à luz do Novo Contrato Social da UNESCO.");
-
-// Rebuild daily so past talks drop out of "Em movimento".
-export const revalidate = 86400;
 
 // Same hues as the hero thread nodes.
 const fioColor: Record<FioKey, string> = { rede: "#ED8C32", escola: "#2679AD", pessoas: "#F02A89", trama: "#90D518" };
@@ -281,22 +277,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* 9 Em movimento: só aparece com itens */}
-      {hasMovimento() && (
-        <section aria-labelledby="movimento">
-          <div className="section container">
-            <SectionHead id="movimento" eyebrow="EM MOVIMENTO" title="Em movimento" text="Agenda, turmas e conversas" />
-          </div>
-          <MovimentoBlocks limit={3} />
-          <div className="container">
-            <Link href="/em-movimento" className="link-arrow">
-              Ver tudo
-              <ArrowRight size={18} aria-hidden />
-            </Link>
-          </div>
-        </section>
-      )}
 
       {/* 10 Chamada final */}
       <CtaBlock

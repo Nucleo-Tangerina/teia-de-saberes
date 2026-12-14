@@ -13,9 +13,7 @@ import { interests, UFS, type Field } from "./contato/validate";
 const sectionOf = (path: string) =>
   /^\/(mentoria-|palestras-|pos-graduacao|tear|olimpiada-|caminhos-)/.test(path)
     ? "/solucoes-educacionais"
-    : path.startsWith("/blog")
-      ? "/em-movimento"
-      : path;
+    : path;
 
 export function Header() {
   const [open, setOpen] = useState(false);

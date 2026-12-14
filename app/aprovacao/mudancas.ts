@@ -42,8 +42,6 @@ export const paginas: Record<string, { nome: string; issue: number }> = {
   "/nossa-equipe": { nome: "Equipe", issue: 42 },
   "/quem-somos": { nome: "Quem somos", issue: 43 },
   "/projetos": { nome: "Projetos e resultados", issue: 44 },
-  "/em-movimento": { nome: "Em movimento", issue: 45 },
-  "/blog": { nome: "Conteúdos", issue: 45 },
   "/contato": { nome: "Contato", issue: 46 },
   "/politica-de-privacidade": { nome: "Política de Privacidade", issue: 46 },
 };

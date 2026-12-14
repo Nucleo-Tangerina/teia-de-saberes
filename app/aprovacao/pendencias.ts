@@ -39,9 +39,4 @@ export const pendencias: { id: string; titulo: string; explicacao: string; arqui
     explicacao:
       "Confirme que foi a primeira escola pública de Minas estruturada como Comunidade de Aprendizagem, se há autorização, e envie dados e depoimentos.",
   },
-  {
-    id: "em-movimento",
-    titulo: "O que publicar em Em movimento",
-    explicacao: "Próximas palestras, turmas abertas e novidades das redes.",
-  },
 ];
