@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import { ArrowUpRight } from "lucide-react";
 import { team, type TeamMember } from "../content";
-import { CtaBlock, PageHero, initials, stagger } from "../ui";
+import { Avatar, CtaBlock, PageHero, stagger } from "../ui";
 
 const lead =
   "A equipe da Teia de Saberes reúne formação acadêmica sólida, experiência prática com redes públicas de ensino e compromisso ético com a transformação social por meio da educação.";
 
-export const metadata: Metadata = {
-  title: "Equipe",
-  description: "Integrantes da equipe da Teia de Saberes, com formação e experiência em redes públicas de ensino.",
-  alternates: { canonical: "/nossa-equipe" },
-};
+export const metadata: Metadata = pageMeta("/nossa-equipe", "Equipe – Teia de Saberes", "Conheça a equipe da Teia de Saberes: formação acadêmica sólida, experiência com redes públicas de ensino e compromisso com a transformação social pela educação.", "/images/art0.jpg");
 
 function Profile({ p, i }: { p: TeamMember; i: number }) {
   return (
     <li className="profile" data-reveal style={stagger(i)}>
-      <span className="monogram" style={{ "--accent": p.accent } as React.CSSProperties} aria-hidden>
-        {initials(p.name)}
-      </span>
+      <Avatar p={p} />
       <div className="profile-body">
         <span className="profile-role">{p.role}</span>
         <h3>{p.name}</h3>
@@ -46,7 +41,10 @@ export default function Equipe() {
         imgAlt="Educadores trabalhando juntos em torno de uma mesa"
       />
 
-      <section className="section container" aria-label="Integrantes da equipe">
+      <section className="section container" aria-labelledby="integrantes">
+        <h2 id="integrantes" className="sr-only">
+          Integrantes da equipe
+        </h2>
         <ul className="profiles">
           {team.map((p, i) => (
             <Profile key={p.name} p={p} i={i} />

@@ -1,0 +1,80 @@
+/* Caminhos da Inclusão (/caminhos-da-inclusao): the course landing on the Tear page's classes.
+   Only what the Tear classes do not cover; existing tokens and type sizes only. */
+
+/* five facts in one row (the shared strip is built for four) */
+@media (min-width: 961px) {
+  .caminhos-facts .facts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .caminhos-facts .facts > div {
+    padding-inline: 24px;
+  }
+}
+
+/* two columns below 961px: the odd fifth fact takes the whole last row */
+@media (max-width: 960px) {
+  .caminhos-facts .facts > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .caminhos-seta svg {
+    transform: rotate(90deg);
+  }
+}
+
+/* secondary line inside a .tear-rows item (the student's voice, a module's content) */
+.caminhos-row-text {
+  display: block;
+  margin-top: 4px;
+  font: 400 16px/1.6 var(--font-body), system-ui, sans-serif;
+  color: var(--body);
+}
+
+.caminhos-row-title {
+  display: block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  color: var(--navy);
+}
+
+/* scoped: route CSS stays loaded after client navigation to /tear */
+.caminhos-cards .tear-beneficios li {
+  background: var(--white);
+}
+
+.caminhos-autora img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  border-radius: 24px;
+}
+
+/* student prints: a two-column masonry, one column on phones */
+.caminhos-prints {
+  columns: 2 280px;
+  column-gap: 24px;
+}
+
+.caminhos-prints li {
+  break-inside: avoid;
+  margin-bottom: 24px;
+}
+
+.caminhos-prints img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.caminhos-quote,
+.caminhos-quote blockquote {
+  margin-inline: 0;
+}
+
+.caminhos-quote blockquote {
+  margin-block: 0;
+}

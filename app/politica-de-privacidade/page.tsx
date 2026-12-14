@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import Link from "next/link";
+import { Variante } from "../aprovacao/variante";
 import { Badge, PageHero } from "../ui";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade",
-  description: "Como a Teia de Saberes trata os dados pessoais enviados pelo site, em conformidade com a LGPD.",
-  alternates: { canonical: "/politica-de-privacidade" },
-};
+export const metadata: Metadata = pageMeta("/politica-de-privacidade", "Política de Privacidade – Teia de Saberes", "Como a Teia de Saberes coleta, usa e protege os dados pessoais enviados pelo formulário de contato do site, em conformidade com a LGPD (Lei nº 13.709/2018).");
 
 // Draft structure only: the final text must come from the organization's legal advice.
 export default function Privacidade() {
@@ -20,7 +18,10 @@ export default function Privacidade() {
       />
       <section className="section container">
         <div className="prose">
-          <Badge>RASCUNHO · TEXTO A VALIDAR COM ASSESSORIA JURÍDICA ANTES DA PUBLICAÇÃO</Badge>
+          <Variante
+            id="privacidade-selo"
+            opcoes={{ a: <Badge>RASCUNHO · TEXTO A VALIDAR COM ASSESSORIA JURÍDICA ANTES DA PUBLICAÇÃO</Badge>, b: null }}
+          />
 
           <h2>Quais dados coletamos</h2>
           <p>

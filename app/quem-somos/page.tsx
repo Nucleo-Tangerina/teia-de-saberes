@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "../seo";
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
-import { CheckList, CtaBlock, IconGrid, PageHero, SectionHead, StepsThread } from "../ui";
+import { CheckList, CtaBlock, IconGrid, PageHero, SectionHead } from "../ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Quem somos – Teia de Saberes" },
-  description:
-    "Conheça a Teia de Saberes, organização que fortalece redes públicas de ensino com cooperação, escuta ativa e conhecimento.",
-  alternates: { canonical: "/quem-somos" },
-};
+export const metadata: Metadata = pageMeta("/quem-somos", "Quem somos – Teia de Saberes", "Conheça a Teia de Saberes, organização que apoia secretarias municipais de educação e escolas públicas com cooperação, escuta ativa e conhecimento.", "/images/quem.jpg");
 
 const principles = [
   "Educação como direito humano e bem comum.",
@@ -27,10 +23,20 @@ const ways = [
   { icon: "layers", title: "Eficiência", text: "Tecnologia e conhecimento integrados." },
 ];
 
+const UNESCO_NCS = "https://unesdoc.unesco.org/ark:/48223/pf0000379381_por";
+
+// Texto do cliente (14/12/2026), com acentos e "GeoCompliance" corrigidos a pedido do Kaio.
 const timeline = [
-  { accent: "#ED8C32", title: "2009", text: "Início do idealizador na educação pública." },
-  { accent: "#2679AD", title: "2019 a 2023", text: "Gestão da Escola Estadual Fazenda Paraíso." },
-  { accent: "#F02A89", title: "2021", text: "Publicação do relatório da UNESCO Reimaginar nossos futuros juntos." },
+  ["2019", "Formação, capitaneado por Pacelli, do Coletivo Teia de Saberes, com um grupo de professores da Escola Estadual Fazenda Paraíso."],
+  ["2020", "Encontro do Coletivo com a experiência das escolas privadas na figura Cezar Trindade."],
+  ["2021", "Criação da Teia de Saberes conjugando a experiência da gestão pública com a gestão privada."],
+  ["2022", "A Teia de Saberes se torna referência no estudo e propagação do Novo Contrato Social proposto pela UNESCO."],
+  ["2023", "Implantação de uma escola de educação infantil transformada no município de Paty do Alferes no Estado do Rio de Janeiro."],
+  ["2024", "Início das parcerias com empresas que tenham afinidade com a missão da Teia de Saberes – Promoção da Sharebaby e da AYA Educ. Antirracista."],
+  ["2025", "Início da construção de soluções conjuntas entre a Teia de Saberes e parceiros da área de Educação Inclusiva e Computacional – Surge o TEAR e a TEIA Educação Inclusiva."],
+  ["2026", "Teia de Saberes busca parceiros para construir Soluções para as demandas da Transformação Escolar – Surge o Colaboraí."],
+  ["2026", "Entendendo a necessidade de ferramentas para que as SMEs cumpram as exigências do novo ECA, a Teia de Saberes se associa a GeoCompliance."],
+  ["2027", "A TEIA DE SABERES entende que se tornou uma Central de Soluções e que, portanto, estará sempre aberta a inovações que atendam à Educação."],
 ];
 
 export default function QuemSomos() {
@@ -61,9 +67,14 @@ export default function QuemSomos() {
             não faz floresta: por isso, teia.
           </p>
           <p className="body">
-            Hoje somos um hub de soluções educacionais, isto é, um ponto de encontro com mentorias, formações, assessorias
-            e projetos que se conectam entre si e se ajustam a cada território. Trabalhamos com a Metodologia de Trabalho
-            de Projetos, a Problematização e as Comunidades de Aprendizagem, à luz do Novo Contrato Social para a Educação
+            Somos um hub de soluções educacionais, um ponto de encontro de saberes, pessoas e projetos, que ajuda redes
+            públicas de ensino a construir, até 2050, o Novo Contrato Social da Educação proposto pela UNESCO.{" "}
+            Nele, mentorias, formações, assessorias e projetos se conectam entre si e se ajustam a cada território. Trabalhamos com a Metodologia de Trabalho
+            de Projetos, a Problematização e as Comunidades de Aprendizagem, à luz do{" "}
+            <a href={UNESCO_NCS} target="_blank" rel="noopener" className="text-link">
+              Novo Contrato Social para a Educação
+              <span className="sr-only"> (abre em uma nova aba)</span>
+            </a>{" "}
             (UNESCO, 2021) e da Agenda 2030, em especial do ODS 4: educação inclusiva, equitativa e de qualidade, ao longo
             da vida e em todos os espaços.
           </p>
@@ -88,6 +99,12 @@ export default function QuemSomos() {
             para a educação, com dois princípios: garantir o direito à educação de qualidade ao longo da vida e fortalecer
             a educação como esforço público e bem comum. O relatório, publicado em 2021 após consultas a mais de um milhão
             de pessoas, se apresenta como um documento vivo: ele se completa com a ação de quem educa.
+          </p>
+          <p className="body">
+            <a href={UNESCO_NCS} target="_blank" rel="noopener" className="text-link">
+              Leia o relatório da UNESCO em português
+              <span className="sr-only"> (abre em uma nova aba)</span>
+            </a>
           </p>
         </aside>
       </div>
@@ -121,7 +138,14 @@ export default function QuemSomos() {
 
       <section className="section container" aria-labelledby="trajetoria">
         <SectionHead id="trajetoria" eyebrow="TRAJETÓRIA" title="Nossa linha do tempo." center />
-        <StepsThread steps={timeline} />
+        <ol className="linha-tempo">
+          {timeline.map(([ano, texto]) => (
+            <li key={texto} data-reveal>
+              <span className="linha-ano">{ano}</span>
+              <p>{texto}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="band-soft" aria-label="Citação">
