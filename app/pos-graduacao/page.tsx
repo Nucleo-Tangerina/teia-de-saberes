@@ -57,7 +57,6 @@ const faculty = [
   { name: "Ricardo José de Azevedo Marinho", degree: "Pós-doutor em Políticas Públicas e Formação Humana, UERJ", accent: "#2679AD" },
   { name: "Tiago Martins Simões", degree: "Doutor em História, FGV", accent: "#90D518" },
   { name: "Vagner Gomes de Souza", degree: "Mestre em Ciências Sociais, UFRRJ", accent: "#8F2DE2" },
-  { name: "José Márcio Figueira Júnior", degree: "Mestre e doutorando em Ciências Sociais, UFRRJ", accent: "#ED8C32" },
   { name: "Pablo De Las Torres Spinelli Fonseca", degree: "Mestre em Ciências Sociais, UFRRJ", accent: "#F02A89" },
   { name: "Pacelli Henrique Silva Lopes", degree: "Mestre em História, UNIVERSO", accent: "#90D518" },
   { name: "Laura Ituassu", degree: "Mestre em Administração, FEAD-MG", accent: "#8F2DE2" },
