@@ -35,15 +35,14 @@ const orgJsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning className={`${manrope.variable} ${inter.variable}`}>
-      <head>
-        {/* hide reveal targets before first paint only when motion is allowed */}
+      <body>
+        {/* hide reveal targets before first paint only when motion is allowed.
+            Not in <head>: Netlify injects whitespace there, which breaks hydration (React #418) */}
         <script
           dangerouslySetInnerHTML={{
             __html: `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')`,
           }}
         />
-      </head>
-      <body>
         <JsonLd data={orgJsonLd} />
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
