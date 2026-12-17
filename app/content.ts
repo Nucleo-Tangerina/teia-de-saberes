@@ -15,6 +15,7 @@ export const TEAR_URL = "https://tear.teiadesaberes.com.br/";
 // Phone and site are pending client confirmation; no e-mail has been chosen yet.
 export const channels = [
   { label: "WhatsApp", value: "(13) 99208-1120", href: WHATSAPP },
+  { label: "WhatsApp", value: "(31) 99867-7723", href: "https://wa.me/5531998677723" },
   { label: "Instagram", value: "@teia.de.saberes", href: INSTAGRAM },
   { label: "Site", value: "teiadesaberes.com.br", href: SITE_URL },
 ];
@@ -259,12 +260,6 @@ export const team: TeamMember[] = [
     bio: "Mestre e Doutoranda, professora da Rede Municipal e atuante na Coordenação Municipal de Educação Especial. Pesquisadora, palestrante e autora de obras na área, une a pesquisa acadêmica à vivência diária da inclusão nas escolas.",
     accent: "#90D518",
     photo: "/caminhos/ana-paula-blazer.jpg",
-  },
-  {
-    name: "José Márcio Figueira Júnior",
-    degree: "Mestre em Ciências Sociais e doutorando em Ciências Sociais · UFRRJ",
-    role: "Consultor",
-    accent: "#01A6F8",
   },
 ];
 export const footerCols = [

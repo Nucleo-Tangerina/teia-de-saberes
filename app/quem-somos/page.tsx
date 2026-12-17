@@ -27,6 +27,7 @@ const UNESCO_NCS = "https://unesdoc.unesco.org/ark:/48223/pf0000379381_por";
 
 // Texto do cliente (14/12/2026), com acentos e "GeoCompliance" corrigidos a pedido do Kaio.
 const timeline = [
+  ["2018", "Professores se tornam educadores no Coletivo Sementes do Caparaó."],
   ["2019", "Formação, capitaneado por Pacelli, do Coletivo Teia de Saberes, com um grupo de professores da Escola Estadual Fazenda Paraíso."],
   ["2020", "Encontro do Coletivo com a experiência das escolas privadas na figura Cezar Trindade."],
   ["2021", "Criação da Teia de Saberes conjugando a experiência da gestão pública com a gestão privada."],

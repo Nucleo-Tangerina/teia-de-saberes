@@ -4,7 +4,6 @@
 const LINK = "Cole o link do Google Drive, Dropbox ou WhatsApp Web com o arquivo.";
 
 export const pendencias: { id: string; titulo: string; explicacao: string; arquivo?: boolean }[] = [
-  { id: "marcio", titulo: "Texto do Márcio para a página Equipe", explicacao: "Escreva ou cole aqui o texto de apresentação do Márcio." },
   { id: "foto-muriae", titulo: "Foto da palestra em Muriaé", explicacao: `Foto para a palestra em destaque. ${LINK}`, arquivo: true },
   { id: "olimpiada-material", titulo: "Material base da Olimpíada Pocket ODS", explicacao: LINK, arquivo: true },
   {
@@ -21,7 +20,7 @@ export const pendencias: { id: string; titulo: string; explicacao: string; arqui
     explicacao: `Propostas comerciais e material da pós-graduação. ${LINK}`,
     arquivo: true,
   },
-  { id: "telefone", titulo: "Telefone/WhatsApp único do site", explicacao: "Hoje há (13) 99208-1120 e (32) 9806-8533. Qual número deve ficar?" },
+  { id: "telefone", titulo: "Telefone/WhatsApp único do site", explicacao: "Hoje há (13) 99208-1120, (31) 99867-7723 e (32) 9806-8533. Qual número deve ficar?" },
   { id: "email", titulo: "E-mail único do site", explicacao: "Qual e-mail deve aparecer em todas as páginas?" },
   { id: "dominio", titulo: "Endereço oficial do site", explicacao: "teiadesaberes.com.br, teiaeduca.com ou teiadesaberes.com?" },
   { id: "grafia", titulo: "Grafia do nome", explicacao: "“Teia de Saberes” ou “Teia dos Saberes”?" },

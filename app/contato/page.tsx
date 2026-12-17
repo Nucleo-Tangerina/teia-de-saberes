@@ -42,7 +42,7 @@ export default async function Contato({ searchParams }: { searchParams: Promise<
             {channels.map(({ label, value, href }) => {
               const Icon = icons[label] ?? Globe;
               return (
-                <li key={label}>
+                <li key={value}>
                   <span className="icon-dot">
                     <Icon size={20} aria-hidden />
                   </span>

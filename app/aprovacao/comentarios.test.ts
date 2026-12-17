@@ -104,9 +104,9 @@ test("a última resposta de cada pendência vale", () => {
 
 test("resposta de pendência com crases e @menção fica dentro da cerca e fora da conversa", () => {
   const texto = "Link:\n````\n@alguem **negrito** [x](http://x)";
-  const corpo = corpoPendencia("marcio", "Texto do Márcio", texto, new Date());
-  assert.match(corpo, /^<!-- teia:pendencia marcio -->\n\*\*Pendência respondida pelo cliente:\*\* Texto do Márcio, em \d{2}\/\d{2}\/\d{4}\.\n\n````text\n/);
+  const corpo = corpoPendencia("grafia", "Grafia do nome", texto, new Date());
+  assert.match(corpo, /^<!-- teia:pendencia grafia -->\n\*\*Pendência respondida pelo cliente:\*\* Grafia do nome, em \d{2}\/\d{2}\/\d{4}\.\n\n````text\n/);
   assert.ok(!corpo.slice(0, corpo.indexOf("````text")).includes("@"));
-  assert.equal(lerPendencias([c(corpo)]).marcio.texto, "Link:\n```\n@alguem **negrito** [x](http://x)");
+  assert.equal(lerPendencias([c(corpo)]).grafia.texto, "Link:\n```\n@alguem **negrito** [x](http://x)");
   assert.deepEqual(lerConversa([c(corpoMensagem("Início", "Oi")), c(corpo)]).map((f) => f.texto), ["Oi"]);
 });
